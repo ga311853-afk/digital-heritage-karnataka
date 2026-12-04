@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Details | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #20170f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #d6ad60;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 45vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Chennakesava_temple_Belur.jpg?width=1920");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h2 {
+            color: #8b5e25;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .architecture-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .architecture-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .architecture-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card-content h3 {
+            color: #8b5e25;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 15px;
+        }
+
+        .place-name {
+            display: inline-block;
+            margin-top: 12px;
+            color: #a27636;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #8b5e25;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 35px;
+        }
+
+        footer {
+            background: #20170f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+
+    <section class="hero">
+        <div>
+            <h1>ARCHITECTURE DETAILS</h1>
+            <p>Discover the Artistic Wonders of Karnataka</p>
+        </div>
+    </section>
+
+
+    <section class="section">
+
+        <div class="heading">
+            <h2>Architectural Heritage of Karnataka</h2>
+            <p>
+                Explore the creativity, engineering and artistic skills
+                of ancient Indian builders.
+            </p>
+        </div>
+
+
+        <div class="architecture-grid">
+
+
+            <!-- CHALUKYAN -->
+            <div class="architecture-card">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg?width=900"
+                    alt="Badami Cave Architecture"
+                >
+
+                <div class="card-content">
+
+                    <h3>Chalukyan Architecture</h3>
+
+                    <p>
+                        Chalukyan architecture is known for rock-cut caves,
+                        beautifully carved pillars and early temple designs.
+                        Badami, Aihole and Pattadakal are important examples.
+                    </p>
+
+                    <span class="place-name">
+                        BADAMI • AIHOLE • PATTADAKAL
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOYSALA -->
+            <div class="architecture-card">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennakesava_temple_Belur.jpg?width=900"
+                    alt="Hoysala Temple Architecture"
+                >
+
+                <div class="card-content">
+
+                    <h3>Hoysala Architecture</h3>
+
+                    <p>
+                        Hoysala temples are famous for detailed stone
+                        carvings, decorative pillars and star-shaped
+                        platforms. Their artwork represents great
+                        craftsmanship.
+                    </p>
+
+                    <span class="place-name">
+                        BELUR • HALEBIDU • SOMANATHAPURA
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIJAYANAGARA -->
+            <div class="architecture-card">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg?width=900"
+                    alt="Vijayanagara Architecture"
+                >
+
+                <div class="card-content">
+
+                    <h3>Vijayanagara Architecture</h3>
+
+                    <p>
+                        Vijayanagara architecture includes grand temples,
+                        stone chariots, market streets and massive
+                        monuments. Hampi is its famous historical centre.
+                    </p>
+
+                    <span class="place-name">
+                        HAMPI • VIJAYANAGARA
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- INDO SARACENIC -->
+            <div class="architecture-card">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg?width=900"
+                    alt="Mysore Palace Architecture"
+                >
+
+                <div class="card-content">
+
+                    <h3>Indo-Saracenic Architecture</h3>
+
+                    <p>
+                        This architectural style combines Indian and
+                        European influences. Mysore Palace is a famous
+                        example with beautiful domes, arches and
+                        decorated interiors.
+                    </p>
+
+                    <span class="place-name">
+                        MYSORE PALACE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <a href="index.html#documentation" class="back-btn">
+            ← Back to Documentation
+        </a>
+
+    </section>
+
+
+    <footer>
+        <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
+    </footer>
+
+</body>
+</html>

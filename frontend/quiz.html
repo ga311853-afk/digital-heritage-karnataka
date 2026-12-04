@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Heritage Learning & Quiz | Digital Heritage Karnataka</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+        }
+
+        header {
+            background: #30251c;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e8bd75;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 280px;
+
+            background:
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Stone_Chariot.jpg?width=1600");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #f2ce91;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .section {
+            padding: 55px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading p {
+            color: #a47738;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            color: #30251c;
+        }
+
+        .quiz-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            color: #a47738;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            color: #30251c;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 7px;
+            background: #fff;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            border-color: #b58a4b;
+            background: #faf3e7;
+        }
+
+        .option.correct {
+            background: #d9f5df;
+            border-color: green;
+            color: darkgreen;
+        }
+
+        .option.wrong {
+            background: #ffe0e0;
+            border-color: red;
+            color: darkred;
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            min-height: 25px;
+        }
+
+        .next-btn {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 30px;
+            background: #30251c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            background: #a47738;
+        }
+
+        .result {
+            text-align: center;
+            display: none;
+        }
+
+        .result h2 {
+            color: #a47738;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .result p {
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .restart-btn {
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #30251c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .back-area {
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #30251c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background: #a47738;
+        }
+
+        footer {
+            background: #30251c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        @media(max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .quiz-container {
+                padding: 22px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h2>HERITAGE</h2>
+
+        <a href="index.html">← BACK TO HOME</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div>
+
+            <h1>Heritage Learning & Quiz</h1>
+
+            <p>
+                Test your knowledge and discover the fascinating
+                history of Karnataka.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUIZ SECTION -->
+    <section class="section">
+
+        <div class="heading">
+
+            <p>LEARN THROUGH FUN</p>
+
+            <h2>Test Your Heritage Knowledge</h2>
+
+        </div>
+
+
+        <div class="quiz-container" id="quizContainer">
+
+            <div class="quiz-info">
+
+                <span id="questionNumber">Question 1 of 5</span>
+
+                <span id="score">Score: 0</span>
+
+            </div>
+
+
+            <div class="question" id="question">
+
+                Loading question...
+
+            </div>
+
+
+            <div class="options" id="options">
+
+            </div>
+
+
+            <div class="feedback" id="feedback"></div>
+
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+
+                NEXT QUESTION →
+
+            </button>
+
+
+            <!-- RESULT -->
+            <div class="result" id="result">
+
+                <h2>Quiz Completed!</h2>
+
+                <p id="finalScore"></p>
+
+                <p id="resultMessage"></p>
+
+                <button class="restart-btn" onclick="restartQuiz()">
+
+                    TRY AGAIN
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BACK BUTTON -->
+    <div class="back-area">
+
+        <a href="index.html#documentation" class="back-button">
+
+            ← BACK TO DOCUMENTATION
+
+        </a>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>DIGITAL HERITAGE KARNATAKA</h3>
+
+        <p>Discover. Preserve. Experience.</p>
+
+        <p>© 2026 Digital Heritage Karnataka</p>
+
+    </footer>
+
+
+    <!-- QUIZ JAVASCRIPT -->
+    <script>
+
+        const questions = [
+
+            {
+                question: "Which city was the capital of the Vijayanagara Empire?",
+
+                options: [
+                    "Mysuru",
+                    "Hampi",
+                    "Bengaluru",
+                    "Badami"
+                ],
+
+                answer: "Hampi"
+            },
+
+            {
+                question: "Which dynasty ruled from Badami?",
+
+                options: [
+                    "Hoysala Dynasty",
+                    "Wadiyar Dynasty",
+                    "Chalukya Dynasty",
+                    "Kadamba Dynasty"
+                ],
+
+                answer: "Chalukya Dynasty"
+            },
+
+            {
+                question: "Who is known as the founder of Bengaluru?",
+
+                options: [
+                    "Kempe Gowda",
+                    "Krishnadevaraya",
+                    "Pulakeshin II",
+                    "Mayurasharma"
+                ],
+
+                answer: "Kempe Gowda"
+            },
+
+            {
+                question: "Which place is famous for Hoysala architecture?",
+
+                options: [
+                    "Belur",
+                    "Goa",
+                    "Delhi",
+                    "Mumbai"
+                ],
+
+                answer: "Belur"
+            },
+
+            {
+                question: "When was Mysore State renamed Karnataka?",
+
+                options: [
+                    "1947",
+                    "1956",
+                    "1973",
+                    "1980"
+                ],
+
+                answer: "1973"
+            }
+
+        ];
+
+
+        let currentQuestion = 0;
+
+        let totalScore = 0;
+
+        let answered = false;
+
+
+        function loadQuestion() {
+
+            answered = false;
+
+            document.getElementById("feedback").innerText = "";
+
+            document.getElementById("nextBtn").style.display = "block";
+
+            document.getElementById("nextBtn").disabled = true;
+
+            document.getElementById("questionNumber").innerText =
+                "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+            document.getElementById("score").innerText =
+                "Score: " + totalScore;
+
+
+            const questionData = questions[currentQuestion];
+
+            document.getElementById("question").innerText =
+                questionData.question;
+
+
+            const optionsContainer = document.getElementById("options");
+
+            optionsContainer.innerHTML = "";
+
+
+            questionData.options.forEach(function(option) {
+
+                const button = document.createElement("button");
+
+                button.innerText = option;
+
+                button.classList.add("option");
+
+                button.onclick = function() {
+
+                    checkAnswer(button, option);
+
+                };
+
+                optionsContainer.appendChild(button);
+
+            });
+
+        }
+
+
+        function checkAnswer(selectedButton, selectedAnswer) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const correctAnswer = questions[currentQuestion].answer;
+
+            const allOptions = document.querySelectorAll(".option");
+
+
+            allOptions.forEach(function(button) {
+
+                button.disabled = true;
+
+                if (button.innerText === correctAnswer) {
+
+                    button.classList.add("correct");
+
+                }
+
+            });
+
+
+            if (selectedAnswer === correctAnswer) {
+
+                totalScore++;
+
+                document.getElementById("feedback").innerText =
+                    "Correct answer! Well done!";
+
+                document.getElementById("feedback").style.color = "green";
+
+            } else {
+
+                selectedButton.classList.add("wrong");
+
+                document.getElementById("feedback").innerText =
+                    "Wrong answer! Correct answer: " + correctAnswer;
+
+                document.getElementById("feedback").style.color = "red";
+
+            }
+
+
+            document.getElementById("score").innerText =
+                "Score: " + totalScore;
+
+            document.getElementById("nextBtn").disabled = false;
+
+        }
+
+
+        function nextQuestion() {
+
+            if (!answered) {
+                return;
+            }
+
+            currentQuestion++;
+
+
+            if (currentQuestion < questions.length) {
+
+                loadQuestion();
+
+            } else {
+
+                showResult();
+
+            }
+
+        }
+
+
+        function showResult() {
+
+            document.getElementById("question").style.display = "none";
+
+            document.getElementById("options").style.display = "none";
+
+            document.getElementById("feedback").style.display = "none";
+
+            document.getElementById("nextBtn").style.display = "none";
+
+            document.querySelector(".quiz-info").style.display = "none";
+
+
+            const result = document.getElementById("result");
+
+            result.style.display = "block";
+
+
+            document.getElementById("finalScore").innerText =
+                "Your Score: " + totalScore + " / " + questions.length;
+
+
+            let message = "";
+
+            if (totalScore === 5) {
+
+                message = "Excellent! You are a Heritage Expert!";
+
+            } else if (totalScore >= 3) {
+
+                message = "Good job! Keep learning about Karnataka!";
+
+            } else {
+
+                message = "Keep practising! Explore our heritage pages and try again.";
+
+            }
+
+
+            document.getElementById("resultMessage").innerText = message;
+
+        }
+
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+
+            totalScore = 0;
+
+            document.getElementById("question").style.display = "block";
+
+            document.getElementById("options").style.display = "flex";
+
+            document.getElementById("feedback").style.display = "block";
+
+            document.querySelector(".quiz-info").style.display = "flex";
+
+            document.getElementById("result").style.display = "none";
+
+
+            loadQuestion();
+
+        }
+
+
+        loadQuestion();
+
+    </script>
+
+</body>
+
+</html>

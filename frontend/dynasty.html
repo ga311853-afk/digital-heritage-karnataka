@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore by Dynasty | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+        }
+
+        header {
+            background: #20170f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #d6ad60;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 45vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_virupaksha_temple.jpg?width=1920");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading h2 {
+            color: #8b5e25;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        .dynasty-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .dynasty-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #b88945;
+            transition: 0.3s;
+        }
+
+        .dynasty-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .dynasty-card h3 {
+            color: #8b5e25;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .dynasty-card p {
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .period {
+            color: #9b713b;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #8b5e25;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 35px;
+        }
+
+        footer {
+            background: #20170f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>EXPLORE BY DYNASTY</h1>
+            <p>Discover the Kingdoms That Shaped Karnataka's History</p>
+        </div>
+    </section>
+
+    <section class="section">
+
+        <div class="heading">
+            <h2>Great Dynasties of Karnataka</h2>
+            <p>Learn about the rulers, kingdoms and their contributions.</p>
+        </div>
+
+        <div class="dynasty-cards">
+
+            <div class="dynasty-card">
+                <h3>Chalukya Dynasty</h3>
+                <p>
+                    The Chalukyas were famous for their contributions
+                    to temple architecture. Badami, Aihole and Pattadakal
+                    are important historical centres connected with them.
+                </p>
+                <span class="period">6th – 12th Century CE</span>
+            </div>
+
+            <div class="dynasty-card">
+                <h3>Vijayanagara Empire</h3>
+                <p>
+                    The Vijayanagara Empire was one of the most powerful
+                    kingdoms in South India. Hampi served as its
+                    magnificent capital.
+                </p>
+                <span class="period">14th – 17th Century CE</span>
+            </div>
+
+            <div class="dynasty-card">
+                <h3>Hoysala Dynasty</h3>
+                <p>
+                    The Hoysalas were known for detailed stone carvings
+                    and beautiful temples. Belur, Halebidu and
+                    Somanathapura are famous examples.
+                </p>
+                <span class="period">10th – 14th Century CE</span>
+            </div>
+
+            <div class="dynasty-card">
+                <h3>Rashtrakuta Dynasty</h3>
+                <p>
+                    The Rashtrakutas were powerful rulers who supported
+                    art, literature and architecture. They contributed
+                    greatly to the cultural history of the Deccan.
+                </p>
+                <span class="period">8th – 10th Century CE</span>
+            </div>
+
+            <div class="dynasty-card">
+                <h3>Wadiyar Dynasty</h3>
+                <p>
+                    The Wadiyars ruled the Kingdom of Mysore for several
+                    centuries. They supported education, culture,
+                    music and development.
+                </p>
+                <span class="period">1399 – 1947 CE</span>
+            </div>
+
+        </div>
+
+        <a href="index.html#explore" class="back-btn">
+            ← Back to Explore Heritage
+        </a>
+
+    </section>
+
+    <footer>
+        <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+```css
+/* GENERAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f1e8;
+    color: #242424;
+}
+
+
+/* HOME PAGE */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg?width=1920");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: white;
+}
+
+.logo-icon {
+    font-size: 35px;
+    color: #d8ad63;
+}
+
+.logo strong {
+    display: block;
+    font-size: 22px;
+    letter-spacing: 3px;
+}
+
+.logo small {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #d8ad63;
+}
+
+
+/* HERO CONTENT */
+
+.hero-content {
+    position: absolute;
+    top: 28%;
+    right: 10%;
+    max-width: 550px;
+}
+
+.eyebrow {
+    color: #d8ad63;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-size: 65px;
+    line-height: 1.1;
+    margin: 25px 0;
+    letter-spacing: 3px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.journey-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #c49a55;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.journey-btn:hover {
+    background: #98713b;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ddd;
+}
+
+
+/* EXPLORE SECTION */
+
+.explore-section {
+    padding: 90px 8%;
+    background: #f5f1e8;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: #a77a3d;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+    margin: 18px 0;
+    color: #302b24;
+}
+
+.section-title p {
+    color: #777;
+    line-height: 1.7;
+}
+
+
+/* PLACE CARDS */
+
+.place-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.place-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 10px;
+    padding-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.place-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* PLACE IMAGES */
+
+.place-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.place-number {
+    color: #b18a4e;
+    font-size: 13px;
+    margin: 22px 25px 10px;
+    letter-spacing: 2px;
+}
+
+.place-card h3 {
+    font-size: 25px;
+    margin: 10px 25px;
+    color: #302b24;
+}
+
+.place-card p {
+    color: #777;
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 10px 25px 20px;
+}
+
+.place-card a {
+    margin: 0 25px;
+    text-decoration: none;
+    color: #a77a3d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.place-card a:hover {
+    color: #302b24;
+}
+
+
+/* DOCUMENTATION SECTION */
+
+.dark-section {
+    padding: 100px 10%;
+    text-align: center;
+    background: #242b27;
+    color: white;
+}
+
+.section-label {
+    color: #c49a55;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.dark-section h2,
+.about-section h2,
+.virtual-section h2 {
+    font-size: 38px;
+    margin: 25px 0;
+}
+
+.dark-section p,
+.about-section p,
+.virtual-section p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.feature-list div {
+    padding: 22px 10px;
+    border: 1px solid #8e794e;
+    color: #e0c18a;
+}
+
+
+/* ABOUT SECTION */
+
+.about-section {
+    padding: 100px 10%;
+    text-align: center;
+    background: #eee7d9;
+}
+
+.about-section p {
+    color: #666;
+}
+
+
+/* VIRTUAL TOUR SECTION */
+
+.virtual-section {
+    padding: 100px 10%;
+    text-align: center;
+    color: white;
+    background: #303b35;
+}
+
+.virtual-section .journey-btn {
+    margin-top: 30px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 45px 10%;
+    text-align: center;
+    background: #171c19;
+    color: white;
+}
+
+footer h2 {
+    color: #d8ad63;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-content {
+        left: 8%;
+        right: 8%;
+        top: 30%;
+    }
+
+    .hero-content h1 {
+        font-size: 45px;
+    }
+
+    .place-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .place-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-bottom {
+        font-size: 9px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .dark-section h2,
+    .about-section h2,
+    .virtual-section h2 {
+        font-size: 28px;
+    }
+
+    .feature-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+```

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mysore Palace | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #20170f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #d6ad60;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 65vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg?width=1920");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        .content h2 {
+            color: #8b5e25;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .content p {
+            margin-bottom: 25px;
+            font-size: 17px;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .fact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .fact-card h3 {
+            color: #8b5e25;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #8b5e25;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #20170f;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <a href="index.html">← Back to Home</a>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>MYSORE PALACE</h1>
+            <p>A Royal Symbol of Karnataka's History and Culture</p>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <h2>History of Mysore Palace</h2>
+
+        <p>
+            Mysore Palace is one of the most famous historical monuments
+            in Karnataka. It is located in Mysuru city and was the royal
+            residence of the Wadiyar dynasty. The present palace was
+            completed in 1912. It represents the rich history and royal
+            heritage of Mysore.
+        </p>
+
+        <h2>Architecture and Design</h2>
+
+        <p>
+            Mysore Palace is famous for its beautiful architecture.
+            It combines Indo-Saracenic, Hindu, Muslim, Rajput and Gothic
+            architectural styles. The palace has beautiful domes,
+            decorated pillars, colourful glass windows and grand halls.
+        </p>
+
+        <h2>Royal Culture and Celebrations</h2>
+
+        <p>
+            Mysore Palace is especially famous during the Dasara festival.
+            During this celebration, the palace is decorated with thousands
+            of lights. Many visitors come to see its beauty and experience
+            the cultural traditions of Mysuru.
+        </p>
+
+        <h2>Important Facts</h2>
+
+        <div class="facts">
+
+            <div class="fact-card">
+                <h3>Location</h3>
+                <p>Mysuru, Karnataka</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>Famous For</h3>
+                <p>Royal architecture and Dasara celebrations</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>Royal Dynasty</h3>
+                <p>Wadiyar Dynasty</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>Completed In</h3>
+                <p>1912</p>
+            </div>
+
+        </div>
+
+        <a href="index.html#explore" class="back-btn">
+            ← Back to Explore Heritage
+        </a>
+
+    </section>
+
+    <footer>
+        <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
+    </footer>
+
+</body>
+</html>

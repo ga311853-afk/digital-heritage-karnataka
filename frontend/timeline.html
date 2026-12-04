@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historical Timeline | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+        }
+
+        header {
+            background: #30251c;
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e8bd75;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 300px;
+            background:
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Stone_Chariot.jpg?width=1600");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #f2ce91;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .section {
+            padding: 60px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .heading p {
+            color: #a47738;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            color: #30251c;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+        }
+
+        .timeline::after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            background: #b58a4b;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            right: -9px;
+            top: 25px;
+            background: #30251c;
+            border: 4px solid #d9b77d;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -9px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+            border-bottom: 4px solid #b58a4b;
+        }
+
+        .timeline-content h3 {
+            color: #a47738;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h4 {
+            color: #30251c;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content p {
+            line-height: 1.7;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .back-area {
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #30251c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background: #a47738;
+        }
+
+        footer {
+            background: #30251c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        @media screen and (max-width: 600px) {
+
+            .timeline::after {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 55px;
+                padding-right: 10px;
+            }
+
+            .timeline-item::after {
+                left: 11px;
+            }
+
+            .right {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <h2>HERITAGE</h2>
+
+        <a href="index.html">← BACK TO HOME</a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div>
+
+            <h1>Historical Timeline</h1>
+
+            <p>
+                Travel through the important historical periods
+                that shaped Karnataka.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIMELINE SECTION -->
+    <section class="section">
+
+        <div class="heading">
+
+            <p>JOURNEY THROUGH TIME</p>
+
+            <h2>History of Karnataka</h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- KADAMBA -->
+            <div class="timeline-item left">
+
+                <div class="timeline-content">
+
+                    <h3>4th Century CE</h3>
+
+                    <h4>Kadamba Dynasty</h4>
+
+                    <p>
+                        The Kadamba dynasty was established by
+                        Mayurasharma. Banavasi became an important
+                        centre of their kingdom.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHALUKYA -->
+            <div class="timeline-item right">
+
+                <div class="timeline-content">
+
+                    <h3>6th – 12th Century CE</h3>
+
+                    <h4>Chalukya Dynasty</h4>
+
+                    <p>
+                        The Chalukyas ruled important parts of
+                        Karnataka. Badami, Aihole and Pattadakal
+                        became famous for their architecture.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RASHTRAKUTA -->
+            <div class="timeline-item left">
+
+                <div class="timeline-content">
+
+                    <h3>8th – 10th Century CE</h3>
+
+                    <h4>Rashtrakuta Dynasty</h4>
+
+                    <p>
+                        The Rashtrakutas became a powerful empire.
+                        They supported literature, art and temple
+                        architecture.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOYSALA -->
+            <div class="timeline-item right">
+
+                <div class="timeline-content">
+
+                    <h3>10th – 14th Century CE</h3>
+
+                    <h4>Hoysala Dynasty</h4>
+
+                    <p>
+                        The Hoysalas were known for beautiful
+                        temples and detailed stone carvings.
+                        Belur and Halebidu are famous examples.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- VIJAYANAGARA -->
+            <div class="timeline-item left">
+
+                <div class="timeline-content">
+
+                    <h3>14th – 17th Century CE</h3>
+
+                    <h4>Vijayanagara Empire</h4>
+
+                    <p>
+                        The Vijayanagara Empire was founded in 1336.
+                        Hampi became its famous capital and an
+                        important centre of trade and culture.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WADIYAR -->
+            <div class="timeline-item right">
+
+                <div class="timeline-content">
+
+                    <h3>1399 – 1947 CE</h3>
+
+                    <h4>Wadiyar Dynasty</h4>
+
+                    <p>
+                        The Wadiyars ruled the Mysore Kingdom.
+                        They contributed to education, culture,
+                        industries and public development.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INDEPENDENCE -->
+            <div class="timeline-item left">
+
+                <div class="timeline-content">
+
+                    <h3>1947 CE</h3>
+
+                    <h4>Indian Independence</h4>
+
+                    <p>
+                        India became independent from British rule.
+                        The princely state of Mysore became part
+                        of independent India.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- KARNATAKA FORMATION -->
+            <div class="timeline-item right">
+
+                <div class="timeline-content">
+
+                    <h3>1956 CE</h3>
+
+                    <h4>Formation of Mysore State</h4>
+
+                    <p>
+                        Kannada-speaking regions were brought
+                        together to form the enlarged Mysore State.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- KARNATAKA NAME -->
+            <div class="timeline-item left">
+
+                <div class="timeline-content">
+
+                    <h3>1973 CE</h3>
+
+                    <h4>Renaming as Karnataka</h4>
+
+                    <p>
+                        Mysore State was officially renamed
+                        Karnataka on 1 November 1973.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- BACK BUTTON -->
+    <div class="back-area">
+
+        <a href="index.html#documentation" class="back-button">
+            ← BACK TO DOCUMENTATION
+        </a>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>DIGITAL HERITAGE KARNATAKA</h3>
+
+        <p>Discover. Preserve. Experience.</p>
+
+        <p>© 2026 Digital Heritage Karnataka</p>
+
+    </footer>
+
+</body>
+
+</html>

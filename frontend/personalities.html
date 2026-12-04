@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Personalities | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #333;
+        }
+
+        header {
+            background: #30251c;
+            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #e8bd75;
+            letter-spacing: 2px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 300px;
+            background:
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg?width=1600");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #f2ce91;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .section {
+            padding: 60px 8%;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading p {
+            color: #a47738;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            color: #30251c;
+        }
+
+        .people-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .person-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+            border-bottom: 4px solid #b58a4b;
+            transition: 0.3s;
+        }
+
+        .person-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .person-number {
+            font-size: 35px;
+            color: #b58a4b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .person-card h3 {
+            font-size: 21px;
+            color: #30251c;
+            margin-bottom: 12px;
+        }
+
+        .person-card h4 {
+            color: #a47738;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .person-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 13px 25px;
+            background: #30251c;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background: #a47738;
+        }
+
+        .back-area {
+            text-align: center;
+            padding-bottom: 50px;
+        }
+
+        footer {
+            background: #30251c;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        @media (max-width: 900px) {
+            .people-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .people-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <a href="index.html">← BACK TO HOME</a>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Famous Personalities</h1>
+            <p>
+                Discover the great rulers and personalities
+                who shaped the history of Karnataka.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+
+        <div class="heading">
+            <p>GREAT MINDS OF KARNATAKA</p>
+            <h2>Legends Who Made History</h2>
+        </div>
+
+        <div class="people-container">
+
+            <div class="person-card">
+                <div class="person-number">01</div>
+                <h3>Krishnadevaraya</h3>
+                <h4>Vijayanagara Empire</h4>
+                <p>
+                    Krishnadevaraya was one of the greatest rulers
+                    of the Vijayanagara Empire. His reign is remembered
+                    for military success, literature, art and
+                    architectural development.
+                </p>
+            </div>
+
+            <div class="person-card">
+                <div class="person-number">02</div>
+                <h3>Pulakeshin II</h3>
+                <h4>Chalukya Dynasty</h4>
+                <p>
+                    Pulakeshin II was a powerful Chalukya ruler.
+                    He expanded his kingdom and made Badami an
+                    important centre of political power.
+                </p>
+            </div>
+
+            <div class="person-card">
+                <div class="person-number">03</div>
+                <h3>Vishnuvardhana</h3>
+                <h4>Hoysala Dynasty</h4>
+                <p>
+                    Vishnuvardhana was an important Hoysala king.
+                    His period witnessed the growth of Hoysala
+                    architecture and famous temple construction.
+                </p>
+            </div>
+
+            <div class="person-card">
+                <div class="person-number">04</div>
+                <h3>Kempe Gowda</h3>
+                <h4>Founder of Bengaluru</h4>
+                <p>
+                    Kempe Gowda I is remembered as the founder
+                    of Bengaluru. He developed the city with forts,
+                    markets and important public structures.
+                </p>
+            </div>
+
+            <div class="person-card">
+                <div class="person-number">05</div>
+                <h3>Nalwadi Krishnaraja Wadiyar</h3>
+                <h4>Mysore Kingdom</h4>
+                <p>
+                    Nalwadi Krishnaraja Wadiyar was a progressive
+                    ruler of Mysore. His reign supported education,
+                    industries, irrigation and public development.
+                </p>
+            </div>
+
+            <div class="person-card">
+                <div class="person-number">06</div>
+                <h3>Rani Chennamma</h3>
+                <h4>Queen of Kittur</h4>
+                <p>
+                    Rani Chennamma was a brave queen of Kittur.
+                    She is remembered for resisting British rule
+                    and becoming a symbol of courage and freedom.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="back-area">
+        <a href="index.html#documentation" class="back-button">
+            ← BACK TO DOCUMENTATION
+        </a>
+    </div>
+
+    <footer>
+        <h3>DIGITAL HERITAGE KARNATAKA</h3>
+        <p>Discover. Preserve. Experience.</p>
+        <p>© 2026 Digital Heritage Karnataka</p>
+    </footer>
+
+</body>
+</html>

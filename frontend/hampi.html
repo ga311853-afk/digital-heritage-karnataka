@@ -1,0 +1,199 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Hampi | Digital Heritage Karnataka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #302b24;
+        }
+
+        header {
+            background: #242b27;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #d8ad63;
+            letter-spacing: 3px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hero {
+            min-height: 65vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg?width=1920");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 10%;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .content h2 {
+            color: #98713b;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .fact-card h3 {
+            color: #98713b;
+            margin-bottom: 12px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 24px;
+            background: #98713b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        footer {
+            background: #171c19;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <a href="index.html">← BACK TO HOME</a>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>HAMPI</h1>
+            <p>Discover the magnificent history of the Vijayanagara Empire.</p>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <h2>History of Hampi</h2>
+
+        <p>
+            Hampi is a famous historical place located in Karnataka.
+            It was once the capital of the powerful Vijayanagara Empire.
+            The city is known for its beautiful temples, ancient monuments
+            and impressive stone structures.
+        </p>
+
+        <h2>Architecture and Monuments</h2>
+
+        <p>
+            Hampi is famous for its unique stone architecture.
+            The Virupaksha Temple, stone chariot and Vittala Temple
+            are some of its important attractions. These monuments
+            show the artistic and architectural skills of ancient India.
+        </p>
+
+        <h2>Important Information</h2>
+
+        <div class="facts">
+
+            <div class="fact-card">
+                <h3>Location</h3>
+                <p>Vijayanagara district, Karnataka, India.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>Famous For</h3>
+                <p>Ancient temples, monuments and stone architecture.</p>
+            </div>
+
+            <div class="fact-card">
+                <h3>UNESCO</h3>
+                <p>Group of Monuments at Hampi is a UNESCO World Heritage Site.</p>
+            </div>
+
+        </div>
+
+        <a href="index.html#explore" class="back-btn">
+            ← Back to Explore Heritage
+        </a>
+
+    </section>
+
+    <footer>
+        <h3>Digital Heritage Karnataka</h3>
+        <p>Discover. Preserve. Experience.</p>
+    </footer>
+
+</body>
+</html>
+```
