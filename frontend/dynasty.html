@@ -25,6 +25,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         header h2 {
@@ -35,6 +38,11 @@
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #d6ad60;
         }
 
         .hero {
@@ -55,36 +63,75 @@
         .hero h1 {
             font-size: 45px;
             margin-bottom: 15px;
+            letter-spacing: 2px;
         }
 
         .hero p {
             font-size: 18px;
+            line-height: 1.6;
         }
 
         .section {
-            max-width: 1150px;
+            max-width: 1200px;
             margin: auto;
-            padding: 50px 25px;
+            padding: 55px 25px;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .heading h2 {
             color: #8b5e25;
             font-size: 32px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .heading p {
             color: #666;
+            line-height: 1.6;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .filter-bar input {
+            padding: 11px 16px;
+            border: 1px solid #c9b28b;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 240px;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 1px solid #8b5e25;
+            background: #fff;
+            color: #8b5e25;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #8b5e25;
+            color: #fff;
         }
 
         .dynasty-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
         }
 
@@ -95,10 +142,21 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             border-top: 4px solid #b88945;
             transition: 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
         .dynasty-card:hover {
             transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+        }
+
+        .dynasty-number {
+            color: #b88945;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
         }
 
         .dynasty-card h3 {
@@ -109,23 +167,69 @@
 
         .dynasty-card p {
             line-height: 1.7;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
+            color: #555;
+            flex-grow: 1;
         }
 
         .period {
+            display: inline-block;
             color: #9b713b;
             font-weight: bold;
             font-size: 14px;
+            background: #f8f0e2;
+            padding: 9px 12px;
+            border-radius: 5px;
+            margin-bottom: 12px;
+        }
+
+        .places {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .places strong {
+            color: #8b5e25;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .history-note {
+            background: #e9dfcd;
+            border-left: 5px solid #a8793d;
+            padding: 25px;
+            margin-top: 45px;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .history-note h3 {
+            color: #805522;
+            margin-bottom: 10px;
+            font-size: 22px;
         }
 
         .back-btn {
             display: inline-block;
             background: #8b5e25;
             color: white;
-            padding: 12px 25px;
+            padding: 13px 25px;
             text-decoration: none;
             border-radius: 5px;
             margin-top: 35px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #20170f;
+            transform: translateY(-2px);
         }
 
         footer {
@@ -133,11 +237,32 @@
             color: white;
             text-align: center;
             padding: 22px;
+            line-height: 1.6;
         }
 
         @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            header h2 {
+                font-size: 19px;
+            }
+
             .hero h1 {
-                font-size: 32px;
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .heading h2 {
+                font-size: 26px;
+            }
+
+            .section {
+                padding: 40px 18px;
             }
         }
     </style>
@@ -161,61 +286,160 @@
 
         <div class="heading">
             <h2>Great Dynasties of Karnataka</h2>
-            <p>Learn about the rulers, kingdoms and their contributions.</p>
+            <p>
+                Explore the powerful kingdoms, remarkable rulers
+                and cultural contributions that shaped Karnataka.
+            </p>
         </div>
 
-        <div class="dynasty-cards">
+        <div class="filter-bar">
+            <input type="text" id="dynastySearch" placeholder="Search dynasty or place (e.g. Hampi, Chalukya)...">
+            <button type="button" class="filter-btn active" data-group="all">ALL (8)</button>
+            <button type="button" class="filter-btn" data-group="ancient">ANCIENT & DECCAN</button>
+            <button type="button" class="filter-btn" data-group="royal">TEMPLE & ROYAL</button>
+        </div>
 
-            <div class="dynasty-card">
+        <div class="dynasty-cards" id="dynastyGrid">
+
+            <div class="dynasty-card" data-group="ancient">
+                <span class="dynasty-number">01 | ANCIENT KINGDOM</span>
+                <h3>Kadamba Dynasty</h3>
+                <p>
+                    The Kadambas were among the earliest native
+                    ruling dynasties of Karnataka. They established
+                    their capital at Banavasi and encouraged the
+                    development of Kannada language and culture.
+                </p>
+                <span class="period">4th – 6th Century CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Banavasi
+                </div>
+            </div>
+
+            <div class="dynasty-card" data-group="ancient">
+                <span class="dynasty-number">02 | ANCIENT KINGDOM</span>
+                <h3>Western Ganga Dynasty</h3>
+                <p>
+                    The Western Gangas ruled important parts of
+                    southern Karnataka. They supported Jainism,
+                    literature and architecture. The famous
+                    Gomateshwara statue at Shravanabelagola is
+                    associated with their period.
+                </p>
+                <span class="period">4th – 10th Century CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Shravanabelagola
+                </div>
+            </div>
+
+            <div class="dynasty-card" data-group="ancient">
+                <span class="dynasty-number">03 | DECCAN EMPIRE</span>
                 <h3>Chalukya Dynasty</h3>
                 <p>
-                    The Chalukyas were famous for their contributions
-                    to temple architecture. Badami, Aihole and Pattadakal
-                    are important historical centres connected with them.
+                    The Chalukyas made remarkable contributions
+                    to temple architecture and sculpture.
+                    Badami, Aihole and Pattadakal became important
+                    centres of art and architecture during their rule.
                 </p>
                 <span class="period">6th – 12th Century CE</span>
+                <div class="places">
+                    <strong>Important Places:</strong> Badami, Aihole,
+                    Pattadakal
+                </div>
             </div>
 
-            <div class="dynasty-card">
-                <h3>Vijayanagara Empire</h3>
-                <p>
-                    The Vijayanagara Empire was one of the most powerful
-                    kingdoms in South India. Hampi served as its
-                    magnificent capital.
-                </p>
-                <span class="period">14th – 17th Century CE</span>
-            </div>
-
-            <div class="dynasty-card">
-                <h3>Hoysala Dynasty</h3>
-                <p>
-                    The Hoysalas were known for detailed stone carvings
-                    and beautiful temples. Belur, Halebidu and
-                    Somanathapura are famous examples.
-                </p>
-                <span class="period">10th – 14th Century CE</span>
-            </div>
-
-            <div class="dynasty-card">
+            <div class="dynasty-card" data-group="ancient">
+                <span class="dynasty-number">04 | DECCAN EMPIRE</span>
                 <h3>Rashtrakuta Dynasty</h3>
                 <p>
-                    The Rashtrakutas were powerful rulers who supported
-                    art, literature and architecture. They contributed
-                    greatly to the cultural history of the Deccan.
+                    The Rashtrakutas were powerful rulers of the
+                    Deccan. They encouraged literature, art and
+                    architecture. Their period is remembered for
+                    the growth of Kannada literature and the
+                    magnificent Kailasa Temple at Ellora.
                 </p>
                 <span class="period">8th – 10th Century CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Manyakheta
+                </div>
             </div>
 
-            <div class="dynasty-card">
+            <div class="dynasty-card" data-group="royal">
+                <span class="dynasty-number">05 | TEMPLE BUILDERS</span>
+                <h3>Hoysala Dynasty</h3>
+                <p>
+                    The Hoysalas were famous for their beautiful
+                    temples, detailed stone carvings and unique
+                    architecture. Their temples at Belur, Halebidu
+                    and Somanathapura are important heritage sites.
+                </p>
+                <span class="period">10th – 14th Century CE</span>
+                <div class="places">
+                    <strong>Important Places:</strong> Belur, Halebidu,
+                    Somanathapura
+                </div>
+            </div>
+
+            <div class="dynasty-card" data-group="royal">
+                <span class="dynasty-number">06 | SOUTH INDIAN EMPIRE</span>
+                <h3>Vijayanagara Empire</h3>
+                <p>
+                    Founded in 1336, the Vijayanagara Empire became
+                    one of the most powerful kingdoms in South India.
+                    Hampi was its magnificent capital and a major
+                    centre of trade, culture and architecture.
+                </p>
+                <span class="period">1336 – 17th Century CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Hampi
+                </div>
+            </div>
+
+            <div class="dynasty-card" data-group="royal">
+                <span class="dynasty-number">07 | MYSORE KINGDOM</span>
                 <h3>Wadiyar Dynasty</h3>
                 <p>
-                    The Wadiyars ruled the Kingdom of Mysore for several
-                    centuries. They supported education, culture,
-                    music and development.
+                    The Wadiyars ruled the Kingdom of Mysore for
+                    several centuries. They encouraged education,
+                    music, art, public institutions and development.
+                    Mysore became an important cultural centre.
                 </p>
-                <span class="period">1399 – 1947 CE</span>
+                <span class="period">1399 – 1950 CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Mysuru
+                </div>
             </div>
 
+            <div class="dynasty-card" data-group="ancient">
+                <span class="dynasty-number">08 | DECCAN KINGDOM</span>
+                <h3>Adil Shahi Dynasty</h3>
+                <p>
+                    The Adil Shahis ruled the Bijapur region and
+                    made important contributions to Indo-Islamic
+                    architecture, music and culture. Gol Gumbaz
+                    is one of the most famous monuments from
+                    their period.
+                </p>
+                <span class="period">1490 – 1686 CE</span>
+                <div class="places">
+                    <strong>Important Place:</strong> Vijayapura
+                </div>
+            </div>
+
+        </div>
+
+        <p class="no-results" id="dynastyNoResults">No matching dynasty found.</p>
+
+        <div class="history-note">
+            <h3>Why Are These Dynasties Important?</h3>
+            <p>
+                The dynasties of Karnataka played an important
+                role in shaping the state's identity. Their
+                contributions can be seen in temples, forts,
+                monuments, literature, art and cultural traditions.
+                These historical places help us understand and
+                preserve Karnataka's rich heritage.
+            </p>
         </div>
 
         <a href="index.html#explore" class="back-btn">
@@ -227,6 +451,54 @@
     <footer>
         <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
     </footer>
+
+    <script>
+        const searchInput = document.getElementById("dynastySearch");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll(".dynasty-card");
+        const noResults = document.getElementById("dynastyNoResults");
+
+        let activeGroup = "all";
+
+        function filterDynasties() {
+            const query = (searchInput ? searchInput.value : "").toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+                const text = card.textContent.toLowerCase();
+                const group = card.dataset.group;
+
+                const matchesSearch = !query || text.includes(query);
+                const matchesGroup = activeGroup === "all" || group === activeGroup;
+
+                if (matchesSearch && matchesGroup) {
+                    card.style.display = "flex";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (noResults) {
+                noResults.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filterDynasties);
+        }
+
+        filterButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                filterButtons.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+                btn.classList.add("active");
+                activeGroup = btn.dataset.group;
+                filterDynasties();
+            });
+        });
+    </script>
 
 </body>
 </html>

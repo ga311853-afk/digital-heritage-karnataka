@@ -27,6 +27,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         header h2 {
@@ -37,14 +40,18 @@
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #e8bd75;
         }
 
         .hero {
-            min-height: 300px;
+            min-height: 320px;
             background:
                 linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
                 url("https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Stone_Chariot.jpg?width=1600");
-
             background-size: cover;
             background-position: center;
             display: flex;
@@ -56,39 +63,82 @@
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: 45px;
             color: #f2ce91;
             margin-bottom: 15px;
         }
 
         .hero p {
             font-size: 17px;
-            line-height: 1.7;
+            line-height: 1.8;
         }
 
         .section {
-            padding: 60px 8%;
+            padding: 70px 8%;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 35px;
         }
 
         .heading p {
             color: #a47738;
             font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
         }
 
         .heading h2 {
-            font-size: 32px;
+            font-size: 34px;
             color: #30251c;
+            margin-bottom: 15px;
+        }
+
+        .heading span {
+            color: #777;
+            font-size: 15px;
+            display: block;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+        }
+
+        .filter-bar input {
+            padding: 10px 15px;
+            border: 1px solid #c9b28b;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 240px;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            border: 1px solid #30251c;
+            background: #fff;
+            color: #30251c;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #30251c;
+            color: #f2ce91;
         }
 
         .timeline {
-            max-width: 850px;
+            max-width: 1050px;
             margin: auto;
             position: relative;
         }
@@ -97,7 +147,12 @@
             content: "";
             position: absolute;
             width: 4px;
-            background: #b58a4b;
+            background: linear-gradient(
+                to bottom,
+                #d8ad63,
+                #8d642e,
+                #d8ad63
+            );
             top: 0;
             bottom: 0;
             left: 50%;
@@ -105,22 +160,10 @@
         }
 
         .timeline-item {
-            padding: 10px 40px;
+            padding: 15px 45px;
             position: relative;
             width: 50%;
-        }
-
-        .timeline-item::after {
-            content: "";
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            right: -9px;
-            top: 25px;
-            background: #30251c;
-            border: 4px solid #d9b77d;
-            border-radius: 50%;
-            z-index: 1;
+            margin-bottom: 25px;
         }
 
         .left {
@@ -131,63 +174,137 @@
             left: 50%;
         }
 
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 35px;
+            background: #30251c;
+            border: 4px solid #d9b77d;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
         .right::after {
-            left: -9px;
+            left: -10px;
         }
 
         .timeline-content {
             background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.10);
-            border-bottom: 4px solid #b58a4b;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+            border-left: 5px solid #b58a4b;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .right .timeline-content {
+            border-left: none;
+            border-right: 5px solid #b58a4b;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: #30251c;
+            color: #f2ce91;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
         }
 
         .timeline-content h3 {
-            color: #a47738;
-            font-size: 22px;
-            margin-bottom: 10px;
-        }
-
-        .timeline-content h4 {
             color: #30251c;
+            font-size: 23px;
             margin-bottom: 12px;
         }
 
         .timeline-content p {
-            line-height: 1.7;
-            color: #555;
+            line-height: 1.8;
+            color: #666;
             font-size: 15px;
+        }
+
+        .timeline-tag {
+            display: inline-block;
+            margin-top: 17px;
+            color: #a47738;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 24px;
+            font-size: 15px;
+        }
+
+        .timeline-end {
+            text-align: center;
+            margin-top: 45px;
+            padding: 30px;
+            background: #30251c;
+            color: white;
+            border-radius: 12px;
+        }
+
+        .timeline-end h3 {
+            color: #e8bd75;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-end p {
+            line-height: 1.7;
+            color: #eee;
         }
 
         .back-area {
             text-align: center;
-            padding-bottom: 50px;
+            padding: 20px 20px 60px;
         }
 
         .back-button {
             display: inline-block;
-            padding: 13px 25px;
+            padding: 14px 28px;
             background: #30251c;
             color: white;
             text-decoration: none;
             border-radius: 5px;
+            transition: 0.3s;
         }
 
         .back-button:hover {
             background: #a47738;
+            transform: translateY(-3px);
         }
 
         footer {
             background: #30251c;
             color: white;
             text-align: center;
-            padding: 25px;
+            padding: 28px;
             line-height: 2;
         }
 
-        @media screen and (max-width: 600px) {
+        footer h3 {
+            color: #e8bd75;
+        }
 
+        @media screen and (max-width: 700px) {
             .timeline::after {
                 left: 20px;
             }
@@ -195,24 +312,38 @@
             .timeline-item {
                 width: 100%;
                 padding-left: 55px;
-                padding-right: 10px;
-            }
-
-            .timeline-item::after {
-                left: 11px;
+                padding-right: 5px;
             }
 
             .right {
                 left: 0;
             }
 
+            .timeline-item::after {
+                left: 11px;
+                right: auto;
+            }
+
+            .right .timeline-content {
+                border-right: none;
+                border-left: 5px solid #b58a4b;
+            }
+
             .hero h1 {
-                font-size: 30px;
+                font-size: 32px;
+            }
+
+            .heading h2 {
+                font-size: 27px;
             }
 
             header {
                 flex-direction: column;
                 gap: 15px;
+            }
+
+            .timeline-content {
+                padding: 23px;
             }
         }
     </style>
@@ -221,251 +352,252 @@
 
 <body>
 
-    <!-- HEADER -->
     <header>
-
         <h2>HERITAGE</h2>
-
         <a href="index.html">← BACK TO HOME</a>
-
     </header>
 
-
-    <!-- HERO SECTION -->
     <section class="hero">
-
         <div>
-
             <h1>Historical Timeline</h1>
-
             <p>
                 Travel through the important historical periods
-                that shaped Karnataka.
+                that shaped Karnataka's rich culture and heritage.
             </p>
-
         </div>
-
     </section>
 
-
-    <!-- TIMELINE SECTION -->
     <section class="section">
 
         <div class="heading">
-
             <p>JOURNEY THROUGH TIME</p>
-
             <h2>History of Karnataka</h2>
-
+            <span>
+                Explore the dynasties, empires and events that
+                shaped Karnataka through centuries.
+            </span>
         </div>
 
+        <div class="filter-bar">
+            <input type="text" id="timelineSearch" placeholder="Search era, dynasty or place (e.g. Hampi, 1956, Chalukya)...">
+            <button type="button" class="filter-btn active" data-era="all">ALL (10)</button>
+            <button type="button" class="filter-btn" data-era="ancient">ANCIENT & MEDIEVAL</button>
+            <button type="button" class="filter-btn" data-era="imperial">IMPERIAL & ROYAL</button>
+            <button type="button" class="filter-btn" data-era="modern">MODERN KARNATAKA</button>
+        </div>
 
-        <div class="timeline">
+        <div class="timeline" id="timelineList">
 
-
-            <!-- KADAMBA -->
-            <div class="timeline-item left">
-
+            <div class="timeline-item left" data-era="ancient">
                 <div class="timeline-content">
-
-                    <h3>4th Century CE</h3>
-
-                    <h4>Kadamba Dynasty</h4>
-
+                    <span class="timeline-year">4th Century CE</span>
+                    <h3>Kadamba Dynasty</h3>
                     <p>
                         The Kadamba dynasty was established by
                         Mayurasharma. Banavasi became an important
-                        centre of their kingdom.
+                        centre of their kingdom. The dynasty played
+                        an important role in the early history of Karnataka.
                     </p>
-
+                    <span class="timeline-tag">BANAVASI</span>
                 </div>
-
             </div>
 
-
-            <!-- CHALUKYA -->
-            <div class="timeline-item right">
-
+            <div class="timeline-item right" data-era="ancient">
                 <div class="timeline-content">
-
-                    <h3>6th – 12th Century CE</h3>
-
-                    <h4>Chalukya Dynasty</h4>
-
+                    <span class="timeline-year">6th – 8th Century CE</span>
+                    <h3>Badami Chalukya Dynasty</h3>
                     <p>
-                        The Chalukyas ruled important parts of
-                        Karnataka. Badami, Aihole and Pattadakal
-                        became famous for their architecture.
+                        The Badami Chalukyas ruled large parts of
+                        Karnataka. They developed remarkable
+                        architectural centres at Badami, Aihole
+                        and Pattadakal.
                     </p>
-
+                    <span class="timeline-tag">BADAMI • AIHOLE • PATTADAKAL</span>
                 </div>
-
             </div>
 
-
-            <!-- RASHTRAKUTA -->
-            <div class="timeline-item left">
-
+            <div class="timeline-item left" data-era="ancient">
                 <div class="timeline-content">
-
-                    <h3>8th – 10th Century CE</h3>
-
-                    <h4>Rashtrakuta Dynasty</h4>
-
+                    <span class="timeline-year">8th – 10th Century CE</span>
+                    <h3>Rashtrakuta Dynasty</h3>
                     <p>
-                        The Rashtrakutas became a powerful empire.
-                        They supported literature, art and temple
-                        architecture.
+                        The Rashtrakutas became a powerful empire
+                        in Indian history. They supported literature,
+                        art and architecture. Their period is remembered
+                        for remarkable cultural achievements.
                     </p>
-
+                    <span class="timeline-tag">MANYAKHETA</span>
                 </div>
-
             </div>
 
-
-            <!-- HOYSALA -->
-            <div class="timeline-item right">
-
+            <div class="timeline-item right" data-era="ancient">
                 <div class="timeline-content">
-
-                    <h3>10th – 14th Century CE</h3>
-
-                    <h4>Hoysala Dynasty</h4>
-
+                    <span class="timeline-year">10th – 12th Century CE</span>
+                    <h3>Western Chalukya Dynasty</h3>
                     <p>
-                        The Hoysalas were known for beautiful
+                        The Western Chalukyas ruled from Kalyani.
+                        They encouraged temple construction and
+                        developed a distinctive architectural style
+                        across Karnataka.
+                    </p>
+                    <span class="timeline-tag">KALYANI</span>
+                </div>
+            </div>
+
+            <div class="timeline-item left" data-era="ancient">
+                <div class="timeline-content">
+                    <span class="timeline-year">11th – 14th Century CE</span>
+                    <h3>Hoysala Dynasty</h3>
+                    <p>
+                        The Hoysalas were famous for their beautiful
                         temples and detailed stone carvings.
-                        Belur and Halebidu are famous examples.
+                        Belur, Halebidu and Somanathapura are
+                        famous examples of Hoysala architecture.
                     </p>
-
+                    <span class="timeline-tag">BELUR • HALEBIDU</span>
                 </div>
-
             </div>
 
-
-            <!-- VIJAYANAGARA -->
-            <div class="timeline-item left">
-
+            <div class="timeline-item right" data-era="imperial">
                 <div class="timeline-content">
-
-                    <h3>14th – 17th Century CE</h3>
-
-                    <h4>Vijayanagara Empire</h4>
-
+                    <span class="timeline-year">1336 – 17th Century CE</span>
+                    <h3>Vijayanagara Empire</h3>
                     <p>
                         The Vijayanagara Empire was founded in 1336.
                         Hampi became its famous capital and an
-                        important centre of trade and culture.
+                        important centre of trade, art, architecture
+                        and culture.
                     </p>
-
+                    <span class="timeline-tag">HAMPI</span>
                 </div>
-
             </div>
 
-
-            <!-- WADIYAR -->
-            <div class="timeline-item right">
-
+            <div class="timeline-item left" data-era="imperial">
                 <div class="timeline-content">
-
-                    <h3>1399 – 1947 CE</h3>
-
-                    <h4>Wadiyar Dynasty</h4>
-
+                    <span class="timeline-year">1399 – 1947 CE</span>
+                    <h3>Wadiyar Dynasty</h3>
                     <p>
                         The Wadiyars ruled the Mysore Kingdom.
                         They contributed to education, culture,
-                        industries and public development.
+                        industries, irrigation and public development.
+                        Mysore became an important cultural centre.
                     </p>
-
+                    <span class="timeline-tag">MYSORE KINGDOM</span>
                 </div>
-
             </div>
 
-
-            <!-- INDEPENDENCE -->
-            <div class="timeline-item left">
-
+            <div class="timeline-item right" data-era="modern">
                 <div class="timeline-content">
-
-                    <h3>1947 CE</h3>
-
-                    <h4>Indian Independence</h4>
-
+                    <span class="timeline-year">1947 CE</span>
+                    <h3>Indian Independence</h3>
                     <p>
                         India became independent from British rule.
                         The princely state of Mysore became part
                         of independent India.
                     </p>
-
+                    <span class="timeline-tag">INDEPENDENT INDIA</span>
                 </div>
-
             </div>
 
-
-            <!-- KARNATAKA FORMATION -->
-            <div class="timeline-item right">
-
+            <div class="timeline-item left" data-era="modern">
                 <div class="timeline-content">
-
-                    <h3>1956 CE</h3>
-
-                    <h4>Formation of Mysore State</h4>
-
+                    <span class="timeline-year">1956 CE</span>
+                    <h3>Formation of Mysore State</h3>
                     <p>
-                        Kannada-speaking regions were brought
-                        together to form the enlarged Mysore State.
+                        On 1 November 1956, Kannada-speaking regions
+                        were brought together to form the enlarged
+                        Mysore State through the reorganisation of states.
                     </p>
-
+                    <span class="timeline-tag">1 NOVEMBER 1956</span>
                 </div>
-
             </div>
 
-
-            <!-- KARNATAKA NAME -->
-            <div class="timeline-item left">
-
+            <div class="timeline-item right" data-era="modern">
                 <div class="timeline-content">
-
-                    <h3>1973 CE</h3>
-
-                    <h4>Renaming as Karnataka</h4>
-
+                    <span class="timeline-year">1973 CE</span>
+                    <h3>Renaming as Karnataka</h3>
                     <p>
-                        Mysore State was officially renamed
-                        Karnataka on 1 November 1973.
+                        Mysore State was officially renamed Karnataka
+                        on 1 November 1973. This marked an important
+                        milestone in the identity and history of the state.
                     </p>
-
+                    <span class="timeline-tag">1 NOVEMBER 1973</span>
                 </div>
-
             </div>
 
+        </div>
 
+        <p class="no-results" id="timelineNoResults">No matching timeline milestone found.</p>
+
+        <div class="timeline-end">
+            <h3>Karnataka – A Heritage of Thousands of Years</h3>
+            <p>
+                From ancient dynasties to modern Karnataka,
+                every period has contributed to the state's
+                rich history, culture and identity.
+            </p>
         </div>
 
     </section>
 
-
-    <!-- BACK BUTTON -->
     <div class="back-area">
-
         <a href="index.html#documentation" class="back-button">
             ← BACK TO DOCUMENTATION
         </a>
-
     </div>
 
-
-    <!-- FOOTER -->
     <footer>
-
         <h3>DIGITAL HERITAGE KARNATAKA</h3>
-
         <p>Discover. Preserve. Experience.</p>
-
         <p>© 2026 Digital Heritage Karnataka</p>
-
     </footer>
+
+    <script>
+        const searchInput = document.getElementById("timelineSearch");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const items = document.querySelectorAll(".timeline-item");
+        const noResultsEl = document.getElementById("timelineNoResults");
+
+        let activeEra = "all";
+
+        function filterTimeline() {
+            const query = (searchInput ? searchInput.value : "").toLowerCase().trim();
+            let visibleCount = 0;
+
+            items.forEach(function (item, idx) {
+                const text = item.textContent.toLowerCase();
+                const era = item.dataset.era;
+                const matchesSearch = !query || text.includes(query);
+                const matchesEra = activeEra === "all" || era === activeEra;
+
+                if (matchesSearch && matchesEra) {
+                    item.style.display = "block";
+                    item.classList.remove("left", "right");
+                    item.classList.add(visibleCount % 2 === 0 ? "left" : "right");
+                    visibleCount++;
+                } else {
+                    item.style.display = "none";
+                }
+            });
+
+            if (noResultsEl) {
+                noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filterTimeline);
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                activeEra = btn.dataset.era;
+                filterTimeline();
+            });
+        });
+    </script>
 
 </body>
 

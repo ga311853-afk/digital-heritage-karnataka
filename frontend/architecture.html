@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Architecture Details | Digital Heritage Karnataka</title>
 
     <style>
@@ -26,6 +28,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         header h2 {
@@ -36,13 +41,18 @@
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #d6ad60;
         }
 
         .hero {
-            min-height: 45vh;
+            min-height: 55vh;
             background:
-                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
-                url("https://commons.wikimedia.org/wiki/Special:FilePath/Chennakesava_temple_Belur.jpg?width=1920");
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Chennakeshava_Temple_at_Belur.jpg");
             background-size: cover;
             background-position: center;
             display: flex;
@@ -54,34 +64,102 @@
         }
 
         .hero h1 {
-            font-size: 44px;
+            font-size: 48px;
             margin-bottom: 12px;
+            letter-spacing: 2px;
         }
 
         .hero p {
-            font-size: 18px;
+            font-size: 19px;
+        }
+
+        .hero-label {
+            color: #e4bd78;
+            letter-spacing: 3px;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 15px;
         }
 
         .section {
             max-width: 1150px;
             margin: auto;
-            padding: 50px 25px;
+            padding: 55px 25px;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .heading h2 {
             color: #8b5e25;
             font-size: 32px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #666;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .filter-bar input {
+            padding: 10px 15px;
+            border: 1px solid #c9b28b;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 230px;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            border: 1px solid #8b5e25;
+            background: #fff;
+            color: #8b5e25;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #8b5e25;
+            color: #fff;
+        }
+
+        .intro {
+            margin-bottom: 50px;
+        }
+
+        .intro h2,
+        .info-section h2 {
+            color: #8b5e25;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .intro p,
+        .info-section p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 18px;
+            line-height: 1.9;
         }
 
         .architecture-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 25px;
         }
 
@@ -94,35 +172,111 @@
         }
 
         .architecture-card:hover {
-            transform: translateY(-7px);
+            transform: translateY(-6px);
         }
 
         .architecture-card img {
             width: 100%;
-            height: 210px;
+            height: 250px;
             object-fit: cover;
+            display: block;
+            background: #eee7d9;
         }
 
         .card-content {
-            padding: 22px;
+            padding: 23px;
         }
 
         .card-content h3 {
             color: #8b5e25;
-            font-size: 21px;
-            margin-bottom: 10px;
+            font-size: 22px;
+            margin-bottom: 12px;
         }
 
         .card-content p {
             font-size: 15px;
+            color: #666;
+            margin-bottom: 12px;
         }
 
         .place-name {
             display: inline-block;
-            margin-top: 12px;
+            margin-top: 8px;
             color: #a27636;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .feature-card h3 {
+            color: #8b5e25;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        .highlight-box {
+            background: #eee7d9;
+            border-left: 5px solid #98713b;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+
+        .highlight-box p {
+            margin: 0;
+        }
+
+        .timeline {
+            border-left: 3px solid #b18a4e;
+            padding-left: 25px;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            background: #98713b;
+            border-radius: 50%;
+            position: absolute;
+            left: -33px;
+            top: 5px;
+        }
+
+        .timeline-item h3 {
+            color: #8b5e25;
+            margin-bottom: 8px;
         }
 
         .back-btn {
@@ -135,6 +289,20 @@
             margin-top: 35px;
         }
 
+        .back-btn:hover {
+            background: #69451b;
+        }
+
+        .source-links a {
+            color: #8b5e25;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .source-links a:hover {
+            text-decoration: underline;
+        }
+
         footer {
             background: #20170f;
             color: white;
@@ -142,9 +310,21 @@
             padding: 22px;
         }
 
-        @media(max-width: 600px) {
+        @media(max-width: 750px) {
             .hero h1 {
-                font-size: 32px;
+                font-size: 34px;
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px 5%;
             }
         }
     </style>
@@ -157,152 +337,550 @@
         <a href="index.html">← Back to Home</a>
     </header>
 
-
     <section class="hero">
         <div>
+            <span class="hero-label">
+                THE ART AND ENGINEERING OF ANCIENT KARNATAKA
+            </span>
+
             <h1>ARCHITECTURE DETAILS</h1>
-            <p>Discover the Artistic Wonders of Karnataka</p>
+
+            <p>
+                Discover the Artistic Wonders of Karnataka
+            </p>
         </div>
     </section>
 
+    <main class="section">
 
-    <section class="section">
+        <section class="intro">
+
+            <h2>Architectural Heritage of Karnataka</h2>
+
+            <p>
+                Karnataka has a rich architectural heritage
+                developed by different dynasties over many centuries.
+                Ancient rulers built beautiful temples, monuments,
+                forts, palaces and religious structures.
+            </p>
+
+            <p>
+                These buildings represent the creativity,
+                engineering knowledge, artistic skills and
+                cultural traditions of ancient Indian builders.
+                Every architectural style has its own special
+                features and construction methods.
+            </p>
+
+            <p>
+                Chalukya, Hoysala and Vijayanagara rulers
+                made important contributions to Karnataka's
+                temple architecture. Later royal buildings
+                also introduced different architectural influences.
+            </p>
+
+        </section>
 
         <div class="heading">
-            <h2>Architectural Heritage of Karnataka</h2>
+
+            <h2>Major Architectural Styles</h2>
+
             <p>
-                Explore the creativity, engineering and artistic skills
-                of ancient Indian builders.
+                Explore the different architectural styles
+                found across Karnataka.
             </p>
+
         </div>
 
+        <div class="filter-bar">
+            <input type="text" id="archSearch" placeholder="Search style or place (e.g. Hoysala, Belur, Badami)...">
+            <button type="button" class="filter-btn active" data-arch="all">ALL (6)</button>
+            <button type="button" class="filter-btn" data-arch="temple">TEMPLE & CAVE</button>
+            <button type="button" class="filter-btn" data-arch="royal">ROYAL & PALACE</button>
+        </div>
 
-        <div class="architecture-grid">
+        <div class="architecture-grid" id="archGrid">
 
-
-            <!-- CHALUKYAN -->
-            <div class="architecture-card">
-
+            <div class="architecture-card" data-arch="temple">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg?width=900"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg"
                     alt="Badami Cave Architecture"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Chennakeshava_Temple_at_Belur.jpg';"
                 >
 
                 <div class="card-content">
-
-                    <h3>Chalukyan Architecture</h3>
-
+                    <h3>1. Chalukyan Architecture</h3>
                     <p>
-                        Chalukyan architecture is known for rock-cut caves,
-                        beautifully carved pillars and early temple designs.
-                        Badami, Aihole and Pattadakal are important examples.
+                        Chalukyan architecture is known for
+                        rock-cut caves, beautifully carved pillars,
+                        detailed sculptures and early temple designs.
                     </p>
-
+                    <p>
+                        The Badami cave temples contain impressive
+                        sculptures of Hindu and Jain traditions.
+                        Aihole is known for its experimental temple
+                        designs, while Pattadakal represents the
+                        development of Chalukyan temple architecture.
+                    </p>
                     <span class="place-name">
                         BADAMI • AIHOLE • PATTADAKAL
                     </span>
-
                 </div>
-
             </div>
 
-
-            <!-- HOYSALA -->
-            <div class="architecture-card">
-
+            <div class="architecture-card" data-arch="temple">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennakesava_temple_Belur.jpg?width=900"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennakeshava_Temple_at_Belur.jpg"
                     alt="Hoysala Temple Architecture"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg';"
                 >
 
                 <div class="card-content">
-
-                    <h3>Hoysala Architecture</h3>
-
+                    <h3>2. Hoysala Architecture</h3>
                     <p>
-                        Hoysala temples are famous for detailed stone
-                        carvings, decorative pillars and star-shaped
-                        platforms. Their artwork represents great
-                        craftsmanship.
+                        Hoysala temples are famous for detailed
+                        stone carvings, decorative pillars,
+                        star-shaped platforms and beautiful sculptures.
                     </p>
-
+                    <p>
+                        Soapstone was commonly used for creating
+                        detailed artwork. The walls contain
+                        sculptures showing gods, dancers,
+                        animals and scenes from epics.
+                    </p>
                     <span class="place-name">
                         BELUR • HALEBIDU • SOMANATHAPURA
                     </span>
-
                 </div>
-
             </div>
 
-
-            <!-- VIJAYANAGARA -->
-            <div class="architecture-card">
-
+            <div class="architecture-card" data-arch="temple">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg?width=900"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg"
                     alt="Vijayanagara Architecture"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Chennakeshava_Temple_at_Belur.jpg';"
                 >
 
                 <div class="card-content">
-
-                    <h3>Vijayanagara Architecture</h3>
-
+                    <h3>3. Vijayanagara Architecture</h3>
                     <p>
-                        Vijayanagara architecture includes grand temples,
-                        stone chariots, market streets and massive
-                        monuments. Hampi is its famous historical centre.
+                        Vijayanagara architecture includes grand
+                        temples, tall gateways, stone chariots,
+                        market streets and large public structures.
                     </p>
-
+                    <p>
+                        The buildings often feature massive stone
+                        pillars, decorated halls and sculptures
+                        of animals and mythological figures.
+                        Hampi is the most famous centre of this style.
+                    </p>
                     <span class="place-name">
                         HAMPI • VIJAYANAGARA
                     </span>
-
                 </div>
-
             </div>
 
-
-            <!-- INDO SARACENIC -->
-            <div class="architecture-card">
-
+            <div class="architecture-card" data-arch="royal">
                 <img
-                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg?width=900"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg"
                     alt="Mysore Palace Architecture"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg';"
                 >
 
                 <div class="card-content">
-
-                    <h3>Indo-Saracenic Architecture</h3>
-
+                    <h3>4. Indo-Saracenic Architecture</h3>
                     <p>
-                        This architectural style combines Indian and
-                        European influences. Mysore Palace is a famous
-                        example with beautiful domes, arches and
-                        decorated interiors.
+                        This architectural style combines Indian
+                        and European influences. It uses domes,
+                        arches, towers and decorative interiors.
                     </p>
-
+                    <p>
+                        Mysore Palace is a famous example.
+                        Its beautiful domes, colourful glass,
+                        decorated pillars and grand halls
+                        represent royal architectural beauty.
+                    </p>
                     <span class="place-name">
-                        MYSORE PALACE
+                        MYSORE PALACE • MYSURU
                     </span>
+                </div>
+            </div>
 
+            <div class="architecture-card" data-arch="royal">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg"
+                    alt="Dravidian Temple Architecture"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg';"
+                >
+
+                <div class="card-content">
+                    <h3>5. Dravidian Architecture</h3>
+                    <p>
+                        Dravidian architecture is a traditional
+                        South Indian temple style. It is recognised
+                        by pyramid-shaped towers, large gateways,
+                        pillared halls and temple courtyards.
+                    </p>
+                    <p>
+                        Many temples in Karnataka show Dravidian
+                        architectural features, especially in
+                        their towers, entrance structures and
+                        religious spaces.
+                    </p>
+                    <span class="place-name">
+                        HAMPI • MYSURU • SOUTH KARNATAKA
+                    </span>
+                </div>
+            </div>
+
+            <div class="architecture-card" data-arch="temple">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cut_cave4.jpg"
+                    alt="Jain Cave Architecture at Badami"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg';"
+                >
+
+                <div class="card-content">
+                    <h3>6. Jain Architecture</h3>
+                    <p>
+                        Jain architecture is known for peaceful
+                        religious spaces, carved pillars,
+                        detailed sculptures and beautiful
+                        stone structures.
+                    </p>
+                    <p>
+                        Karnataka has several important Jain
+                        heritage monuments. Badami contains
+                        Jain cave temples, while Shravanabelagola
+                        is famous for the Gommateshwara statue.
+                    </p>
+                    <span class="place-name">
+                        BADAMI • SHRAVANABELAGOLA
+                    </span>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="no-results" id="archNoResults">No matching architectural style found.</p>
+
+        <section class="info-section" style="margin-top: 65px;">
+
+            <h2>Special Features of Ancient Architecture</h2>
+
+            <p>
+                Ancient Karnataka monuments contain many
+                architectural features that show the knowledge
+                and creativity of their builders.
+            </p>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <h3>Stone Carvings</h3>
+                    <p>
+                        Temples contain detailed carvings
+                        of gods, animals, dancers, flowers
+                        and stories from ancient epics.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Decorated Pillars</h3>
+                    <p>
+                        Pillars support temple halls and
+                        are decorated with beautiful patterns,
+                        sculptures and artistic designs.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Temple Towers</h3>
+                    <p>
+                        Temple towers are important architectural
+                        features. They are designed with
+                        different shapes and decorative elements.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Stone Platforms</h3>
+                    <p>
+                        Raised platforms provide a strong
+                        foundation for temples and sometimes
+                        contain detailed decorative carvings.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Mandapas</h3>
+                    <p>
+                        Mandapas are pillared halls used
+                        for religious activities, ceremonies
+                        and gatherings.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Domes and Arches</h3>
+                    <p>
+                        Domes and arches are visible in
+                        several palace and later historical
+                        buildings across Karnataka.
+                    </p>
                 </div>
 
             </div>
 
+        </section>
 
-        </div>
+        <section class="info-section" style="margin-top: 65px;">
 
+            <h2>Ancient Construction Techniques</h2>
+
+            <p>
+                Ancient builders used locally available
+                materials and traditional construction
+                techniques to create strong and beautiful
+                monuments.
+            </p>
+
+            <p>
+                Stone cutting, carving, pillar construction,
+                balanced structures and careful planning
+                were important parts of temple building.
+            </p>
+
+            <p>
+                Some monuments were created by cutting
+                directly into natural rock formations.
+                Others were built by arranging carefully
+                shaped stone blocks.
+            </p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>Engineering importance:</strong>
+                    Ancient Karnataka monuments demonstrate
+                    the knowledge of geometry, material selection,
+                    construction planning and artistic design.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="info-section" style="margin-top: 65px;">
+
+            <h2>Development of Architecture in Karnataka</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>Early Chalukyan Period</h3>
+                    <p>
+                        Rock-cut caves and early structural temples
+                        developed at places such as Badami and Aihole.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Later Chalukyan Period</h3>
+                    <p>
+                        Temple architecture developed with
+                        more decorative elements and detailed
+                        stone craftsmanship.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Hoysala Period</h3>
+                    <p>
+                        Temples became famous for detailed
+                        soapstone carvings, star-shaped plans
+                        and decorative pillars.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Vijayanagara Period</h3>
+                    <p>
+                        Large temples, gateways, pillared halls,
+                        stone chariots and public structures
+                        became important architectural features.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Mysore Kingdom Period</h3>
+                    <p>
+                        Royal buildings and palaces developed
+                        with a combination of traditional Indian
+                        and European architectural influences.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="info-section" style="margin-top: 65px;">
+
+            <h2>Importance of Architectural Heritage</h2>
+
+            <p>
+                Karnataka's architectural monuments are
+                important records of its history, culture,
+                religion and artistic achievements.
+            </p>
+
+            <p>
+                They help us understand the lifestyle,
+                engineering knowledge, traditions and
+                achievements of different historical dynasties.
+            </p>
+
+            <p>
+                These monuments also support tourism,
+                education and cultural awareness.
+                Preserving them helps future generations
+                understand Karnataka's rich heritage.
+            </p>
+
+        </section>
+
+        <section class="info-section" style="margin-top: 65px;">
+
+            <h2>Conservation of Historical Monuments</h2>
+
+            <p>
+                Historical monuments must be protected
+                from damage, pollution and careless tourism.
+                Conservation helps maintain their original
+                beauty and historical value.
+            </p>
+
+            <p>
+                Visitors should avoid writing on walls,
+                damaging sculptures, littering and disturbing
+                protected heritage structures.
+            </p>
+
+            <p>
+                Responsible tourism and heritage awareness
+                are important for protecting Karnataka's
+                architectural treasures.
+            </p>
+
+        </section>
+
+        <section class="info-section source-links"
+                 style="margin-top: 65px;">
+
+            <h2>References and Further Reading</h2>
+
+            <p>
+                Explore these resources to learn more
+                about Karnataka's historical architecture.
+            </p>
+
+            <p>
+                <a href="https://www.karnatakatourism.org/"
+                   target="_blank" rel="noopener">
+                    Karnataka Tourism
+                </a>
+            </p>
+
+            <p>
+                <a href="https://asi.nic.in/"
+                   target="_blank" rel="noopener">
+                    Archaeological Survey of India
+                </a>
+            </p>
+
+            <p>
+                <a href="https://whc.unesco.org/"
+                   target="_blank" rel="noopener">
+                    UNESCO World Heritage Centre
+                </a>
+            </p>
+
+            <p>
+                <a href="https://commons.wikimedia.org/wiki/Category:Architecture_in_Karnataka"
+                   target="_blank" rel="noopener">
+                    Wikimedia Commons – Karnataka Architecture
+                </a>
+            </p>
+
+        </section>
 
         <a href="index.html#documentation" class="back-btn">
             ← Back to Documentation
         </a>
 
-    </section>
-
+    </main>
 
     <footer>
-        <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
+        <p>
+            Digital Heritage Karnataka |
+            Discover. Preserve. Experience.
+        </p>
+
+        <p>
+            Preserving Karnataka's Architectural Heritage
+            for Future Generations.
+        </p>
     </footer>
+
+    <script>
+        const archSearch = document.getElementById("archSearch");
+        const archBtns = document.querySelectorAll(".filter-btn");
+        const archCards = document.querySelectorAll(".architecture-card");
+        const archNoResults = document.getElementById("archNoResults");
+
+        let activeArch = "all";
+
+        function filterArchitecture() {
+            const query = (archSearch ? archSearch.value : "").toLowerCase().trim();
+            let visibleCount = 0;
+
+            archCards.forEach(function (card) {
+                const text = card.textContent.toLowerCase();
+                const type = card.dataset.arch;
+                const matchesSearch = !query || text.includes(query);
+                const matchesType = activeArch === "all" || type === activeArch;
+
+                if (matchesSearch && matchesType) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (archNoResults) {
+                archNoResults.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (archSearch) {
+            archSearch.addEventListener("input", filterArchitecture);
+        }
+
+        archBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                archBtns.forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                activeArch = btn.dataset.arch;
+                filterArchitecture();
+            });
+        });
+    </script>
 
 </body>
 </html>

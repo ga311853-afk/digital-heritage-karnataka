@@ -25,6 +25,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         header h2 {
@@ -35,6 +38,11 @@
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #e8bd75;
         }
 
         .hero {
@@ -42,7 +50,6 @@
             background:
                 linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
                 url("https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg?width=1600");
-
             background-size: cover;
             background-position: center;
             display: flex;
@@ -66,11 +73,13 @@
 
         .section {
             padding: 60px 8%;
+            max-width: 1320px;
+            margin: auto;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
         .heading p {
@@ -85,36 +94,91 @@
             color: #30251c;
         }
 
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 38px;
+        }
+
+        .filter-bar input {
+            padding: 10px 15px;
+            border: 1px solid #c9b28b;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 240px;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            border: 1px solid #30251c;
+            background: #fff;
+            color: #30251c;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #30251c;
+            color: #f2ce91;
+        }
+
         .people-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            gap: 28px;
         }
 
         .person-card {
             background: white;
-            padding: 30px 25px;
             border-radius: 12px;
+            overflow: hidden;
             box-shadow: 0 5px 18px rgba(0,0,0,0.10);
             border-bottom: 4px solid #b58a4b;
             transition: 0.3s;
+            display: flex;
+            flex-direction: column;
         }
 
         .person-card:hover {
             transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+        }
+
+        .person-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: center 25%;
+            display: block;
+            background: #e8dfd0;
+        }
+
+        .person-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
         .person-number {
-            font-size: 35px;
+            font-size: 30px;
             color: #b58a4b;
             font-weight: bold;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .person-card h3 {
             font-size: 21px;
             color: #30251c;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .person-card h4 {
@@ -127,6 +191,45 @@
             font-size: 15px;
             line-height: 1.7;
             color: #555;
+            flex-grow: 1;
+        }
+
+        .highlight-btn {
+            margin-top: 16px;
+            align-self: flex-start;
+            background: #f5ead8;
+            color: #30251c;
+            border: 1px solid #d4b483;
+            padding: 7px 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .highlight-btn:hover {
+            background: #30251c;
+            color: #f2ce91;
+        }
+
+        .person-extra {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: #faf6ee;
+            border-left: 3px solid #b58a4b;
+            font-size: 13px;
+            color: #444;
+            border-radius: 4px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 24px;
+            font-size: 15px;
         }
 
         .back-button {
@@ -137,6 +240,7 @@
             color: white;
             text-decoration: none;
             border-radius: 5px;
+            transition: 0.3s;
         }
 
         .back-button:hover {
@@ -203,76 +307,157 @@
             <h2>Legends Who Made History</h2>
         </div>
 
-        <div class="people-container">
+        <div class="filter-bar">
+            <input type="text" id="personSearch" placeholder="Search name or dynasty (e.g. Hampi, Chalukya, Kittur)...">
+            <button type="button" class="filter-btn active" data-group="all">ALL (6)</button>
+            <button type="button" class="filter-btn" data-group="rulers">RULERS & DYNASTIES</button>
+            <button type="button" class="filter-btn" data-group="leaders">LEADERS & BUILDERS</button>
+        </div>
 
-            <div class="person-card">
-                <div class="person-number">01</div>
-                <h3>Krishnadevaraya</h3>
-                <h4>Vijayanagara Empire</h4>
-                <p>
-                    Krishnadevaraya was one of the greatest rulers
-                    of the Vijayanagara Empire. His reign is remembered
-                    for military success, literature, art and
-                    architectural development.
-                </p>
+        <div class="people-container" id="peopleGrid">
+
+            <div class="person-card" data-group="rulers">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_Srikrishnadeva_Raya.JPG"
+                     alt="Krishnadevaraya portrait"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg';">
+
+                <div class="person-content">
+                    <div class="person-number">01</div>
+                    <h3>Krishnadevaraya</h3>
+                    <h4>Vijayanagara Empire</h4>
+                    <p>
+                        Krishnadevaraya was one of the greatest rulers
+                        of the Vijayanagara Empire. His reign is remembered
+                        for military success, literature, art and
+                        architectural development.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Reigned 1509–1529 CE; patron of literature, temple construction, and trade at Hampi.
+                    </div>
+                </div>
             </div>
 
-            <div class="person-card">
-                <div class="person-number">02</div>
-                <h3>Pulakeshin II</h3>
-                <h4>Chalukya Dynasty</h4>
-                <p>
-                    Pulakeshin II was a powerful Chalukya ruler.
-                    He expanded his kingdom and made Badami an
-                    important centre of political power.
-                </p>
+            <div class="person-card" data-group="rulers">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Pulakeshin_painting_bengaluru.jpg"
+                     alt="Pulakeshin II painting"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg';">
+
+                <div class="person-content">
+                    <div class="person-number">02</div>
+                    <h3>Pulakeshin II</h3>
+                    <h4>Chalukya Dynasty</h4>
+                    <p>
+                        Pulakeshin II was a powerful Chalukya ruler.
+                        He expanded his kingdom and made Badami an
+                        important centre of political power.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Ruled c. 610–642 CE; expanded Chalukya influence across the Deccan from Vatapi (Badami).
+                    </div>
+                </div>
             </div>
 
-            <div class="person-card">
-                <div class="person-number">03</div>
-                <h3>Vishnuvardhana</h3>
-                <h4>Hoysala Dynasty</h4>
-                <p>
-                    Vishnuvardhana was an important Hoysala king.
-                    His period witnessed the growth of Hoysala
-                    architecture and famous temple construction.
-                </p>
+            <div class="person-card" data-group="rulers">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Vishnuvardhana.JPG"
+                     alt="Vishnuvardhana temple sculpture"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Chennakeshava_Temple_at_Belur.jpg';">
+
+                <div class="person-content">
+                    <div class="person-number">03</div>
+                    <h3>Vishnuvardhana</h3>
+                    <h4>Hoysala Dynasty</h4>
+                    <p>
+                        Vishnuvardhana was an important Hoysala king.
+                        His period witnessed the growth of Hoysala
+                        architecture and famous temple construction.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Associated with landmark Hoysala temple patronage including Belur's Chennakeshava complex.
+                    </div>
+                </div>
             </div>
 
-            <div class="person-card">
-                <div class="person-number">04</div>
-                <h3>Kempe Gowda</h3>
-                <h4>Founder of Bengaluru</h4>
-                <p>
-                    Kempe Gowda I is remembered as the founder
-                    of Bengaluru. He developed the city with forts,
-                    markets and important public structures.
-                </p>
+            <div class="person-card" data-group="leaders">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Kempegowda_I.jpg"
+                     alt="Kempe Gowda statue"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Bangalore_Palace.jpg';">
+
+                <div class="person-content">
+                    <div class="person-number">04</div>
+                    <h3>Kempe Gowda</h3>
+                    <h4>Founder of Bengaluru</h4>
+                    <p>
+                        Kempe Gowda I is remembered as the founder
+                        of Bengaluru. He developed the city with forts,
+                        markets and important public structures.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Planned 16th-century Bengaluru with petes, tanks, fort walls, and boundary watchtowers.
+                    </div>
+                </div>
             </div>
 
-            <div class="person-card">
-                <div class="person-number">05</div>
-                <h3>Nalwadi Krishnaraja Wadiyar</h3>
-                <h4>Mysore Kingdom</h4>
-                <p>
-                    Nalwadi Krishnaraja Wadiyar was a progressive
-                    ruler of Mysore. His reign supported education,
-                    industries, irrigation and public development.
-                </p>
+            <div class="person-card" data-group="rulers">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/H.H.-Sir-Krishna-Raja-Mysore.jpg"
+                     alt="Nalwadi Krishnaraja Wadiyar portrait"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg';">
+
+                <div class="person-content">
+                    <div class="person-number">05</div>
+                    <h3>Nalwadi Krishnaraja Wadiyar</h3>
+                    <h4>Mysore Kingdom</h4>
+                    <p>
+                        Nalwadi Krishnaraja Wadiyar was a progressive
+                        ruler of Mysore. His reign supported education,
+                        industries, irrigation and public development.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Championed modern civic institutions, education, hydro-power, and public welfare in Mysuru.
+                    </div>
+                </div>
             </div>
 
-            <div class="person-card">
-                <div class="person-number">06</div>
-                <h3>Rani Chennamma</h3>
-                <h4>Queen of Kittur</h4>
-                <p>
-                    Rani Chennamma was a brave queen of Kittur.
-                    She is remembered for resisting British rule
-                    and becoming a symbol of courage and freedom.
-                </p>
+            <div class="person-card" data-group="leaders">
+                <img class="person-image"
+                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Kittur_Chenamma.jpg"
+                     alt="Kittur Rani Chennamma"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Kittur_fort.jpeg';">
+
+                <div class="person-content">
+                    <div class="person-number">06</div>
+                    <h3>Rani Chennamma</h3>
+                    <h4>Queen of Kittur</h4>
+                    <p>
+                        Rani Chennamma was a brave queen of Kittur.
+                        She is remembered for resisting British rule
+                        and becoming a symbol of courage and freedom.
+                    </p>
+                    <button type="button" class="highlight-btn">+ Key Legacy</button>
+                    <div class="person-extra">
+                        Led Kittur's armed resistance against East India Company expansion in 1824.
+                    </div>
+                </div>
             </div>
 
         </div>
+
+        <p class="no-results" id="personNoResults">No matching personality found.</p>
 
     </section>
 
@@ -287,6 +472,61 @@
         <p>Discover. Preserve. Experience.</p>
         <p>© 2026 Digital Heritage Karnataka</p>
     </footer>
+
+    <script>
+        const personSearch = document.getElementById("personSearch");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const personCards = document.querySelectorAll(".person-card");
+        const noResultsEl = document.getElementById("personNoResults");
+
+        let activeGroup = "all";
+
+        function filterPeople() {
+            const query = (personSearch ? personSearch.value : "").toLowerCase().trim();
+            let visibleCount = 0;
+
+            personCards.forEach(function (card) {
+                const text = card.textContent.toLowerCase();
+                const group = card.dataset.group;
+                const matchesSearch = !query || text.includes(query);
+                const matchesGroup = activeGroup === "all" || group === activeGroup;
+
+                if (matchesSearch && matchesGroup) {
+                    card.style.display = "flex";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (noResultsEl) {
+                noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (personSearch) {
+            personSearch.addEventListener("input", filterPeople);
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                activeGroup = btn.dataset.group;
+                filterPeople();
+            });
+        });
+
+        document.querySelectorAll(".highlight-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const extra = btn.nextElementSibling;
+                if (!extra) return;
+                const isOpen = extra.style.display === "block";
+                extra.style.display = isOpen ? "none" : "block";
+                btn.textContent = isOpen ? "+ Key Legacy" : "− Hide Legacy";
+            });
+        });
+    </script>
 
 </body>
 </html>

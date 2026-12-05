@@ -8,7 +8,6 @@
     <title>Heritage Learning & Quiz | Digital Heritage Karnataka</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -28,6 +27,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         header h2 {
@@ -35,25 +39,43 @@
             letter-spacing: 2px;
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .best-badge {
+            background: rgba(232, 189, 117, 0.16);
+            border: 1px solid #e8bd75;
+            color: #f4d89b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #e8bd75;
         }
 
         .hero {
             min-height: 280px;
-
             background:
                 linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
                 url("https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Stone_Chariot.jpg?width=1600");
-
             background-size: cover;
             background-position: center;
-
             display: flex;
             justify-content: center;
             align-items: center;
-
             text-align: center;
             color: white;
             padding: 40px 20px;
@@ -76,7 +98,7 @@
 
         .heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 28px;
         }
 
         .heading p {
@@ -91,6 +113,32 @@
             color: #30251c;
         }
 
+        .mode-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .mode-btn {
+            padding: 9px 16px;
+            border: 1px solid #30251c;
+            background: #fff;
+            color: #30251c;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .mode-btn.active,
+        .mode-btn:hover {
+            background: #30251c;
+            color: #f2ce91;
+        }
+
         .quiz-container {
             max-width: 750px;
             margin: auto;
@@ -100,10 +148,26 @@
             box-shadow: 0 5px 20px rgba(0,0,0,0.10);
         }
 
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #efe6d5;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 5%;
+            background: linear-gradient(90deg, #b58a4b, #8b5e25);
+            transition: width 0.3s ease;
+        }
+
         .quiz-info {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             color: #a47738;
             font-weight: bold;
         }
@@ -133,7 +197,7 @@
             transition: 0.3s;
         }
 
-        .option:hover {
+        .option:hover:not(:disabled) {
             border-color: #b58a4b;
             background: #faf3e7;
         }
@@ -159,6 +223,7 @@
             font-weight: bold;
             font-size: 16px;
             min-height: 25px;
+            line-height: 1.5;
         }
 
         .next-btn {
@@ -171,10 +236,16 @@
             border-radius: 5px;
             font-size: 16px;
             cursor: pointer;
+            transition: 0.25s;
         }
 
-        .next-btn:hover {
+        .next-btn:hover:not(:disabled) {
             background: #a47738;
+        }
+
+        .next-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
         }
 
         .result {
@@ -193,6 +264,16 @@
             line-height: 1.8;
         }
 
+        .stamp-note {
+            margin-top: 14px;
+            padding: 10px 14px;
+            background: #faf3e7;
+            border-left: 4px solid #b58a4b;
+            border-radius: 6px;
+            font-size: 14px !important;
+            color: #30251c;
+        }
+
         .restart-btn {
             margin-top: 25px;
             padding: 13px 25px;
@@ -202,6 +283,11 @@
             border-radius: 5px;
             cursor: pointer;
             font-size: 16px;
+            transition: 0.25s;
+        }
+
+        .restart-btn:hover {
+            background: #a47738;
         }
 
         .back-area {
@@ -216,6 +302,7 @@
             color: white;
             text-decoration: none;
             border-radius: 5px;
+            transition: 0.25s;
         }
 
         .back-button:hover {
@@ -231,7 +318,6 @@
         }
 
         @media(max-width: 600px) {
-
             header {
                 flex-direction: column;
                 gap: 15px;
@@ -248,88 +334,68 @@
             .question {
                 font-size: 18px;
             }
-
         }
-
     </style>
 
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header>
-
         <h2>HERITAGE</h2>
-
-        <a href="index.html">← BACK TO HOME</a>
-
+        <div class="header-right">
+            <span class="best-badge" id="bestScoreBadge">Best: —</span>
+            <a href="index.html">← BACK TO HOME</a>
+        </div>
     </header>
 
-
-    <!-- HERO SECTION -->
     <section class="hero">
-
         <div>
-
             <h1>Heritage Learning & Quiz</h1>
 
             <p>
                 Test your knowledge and discover the fascinating
                 history of Karnataka.
             </p>
-
         </div>
-
     </section>
 
-
-    <!-- QUIZ SECTION -->
     <section class="section">
 
         <div class="heading">
-
             <p>LEARN THROUGH FUN</p>
-
             <h2>Test Your Heritage Knowledge</h2>
-
         </div>
 
+        <div class="mode-bar">
+            <button type="button" class="mode-btn active" data-mode="full">FULL QUIZ (20 Qs)</button>
+            <button type="button" class="mode-btn" data-mode="quick">QUICK CHALLENGE (10 Qs)</button>
+        </div>
 
         <div class="quiz-container" id="quizContainer">
 
-            <div class="quiz-info">
-
-                <span id="questionNumber">Question 1 of 5</span>
-
-                <span id="score">Score: 0</span>
-
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
 
+            <div class="quiz-info">
+                <span id="questionNumber">Question 1 of 20</span>
+                <span id="score">Score: 0</span>
+            </div>
 
             <div class="question" id="question">
-
                 Loading question...
-
             </div>
 
-
-            <div class="options" id="options">
-
-            </div>
-
+            <div class="options" id="options"></div>
 
             <div class="feedback" id="feedback"></div>
 
-
-            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
-
+            <button class="next-btn" id="nextBtn"
+                onclick="nextQuestion()" disabled>
                 NEXT QUESTION →
-
             </button>
 
-
-            <!-- RESULT -->
             <div class="result" id="result">
 
                 <h2>Quiz Completed!</h2>
@@ -338,10 +404,10 @@
 
                 <p id="resultMessage"></p>
 
+                <p class="stamp-note" id="passportAward"></p>
+
                 <button class="restart-btn" onclick="restartQuiz()">
-
                     TRY AGAIN
-
                 </button>
 
             </div>
@@ -350,20 +416,14 @@
 
     </section>
 
-
-    <!-- BACK BUTTON -->
     <div class="back-area">
 
         <a href="index.html#documentation" class="back-button">
-
             ← BACK TO DOCUMENTATION
-
         </a>
 
     </div>
 
-
-    <!-- FOOTER -->
     <footer>
 
         <h3>DIGITAL HERITAGE KARNATAKA</h3>
@@ -374,86 +434,171 @@
 
     </footer>
 
-
-    <!-- QUIZ JAVASCRIPT -->
     <script>
 
-        const questions = [
+        const allQuestions = [
 
             {
                 question: "Which city was the capital of the Vijayanagara Empire?",
-
-                options: [
-                    "Mysuru",
-                    "Hampi",
-                    "Bengaluru",
-                    "Badami"
-                ],
-
+                options: ["Mysuru", "Hampi", "Bengaluru", "Badami"],
                 answer: "Hampi"
             },
 
             {
                 question: "Which dynasty ruled from Badami?",
-
-                options: [
-                    "Hoysala Dynasty",
-                    "Wadiyar Dynasty",
-                    "Chalukya Dynasty",
-                    "Kadamba Dynasty"
-                ],
-
+                options: ["Hoysala Dynasty", "Wadiyar Dynasty", "Chalukya Dynasty", "Kadamba Dynasty"],
                 answer: "Chalukya Dynasty"
             },
 
             {
                 question: "Who is known as the founder of Bengaluru?",
-
-                options: [
-                    "Kempe Gowda",
-                    "Krishnadevaraya",
-                    "Pulakeshin II",
-                    "Mayurasharma"
-                ],
-
+                options: ["Kempe Gowda", "Krishnadevaraya", "Pulakeshin II", "Mayurasharma"],
                 answer: "Kempe Gowda"
             },
 
             {
                 question: "Which place is famous for Hoysala architecture?",
-
-                options: [
-                    "Belur",
-                    "Goa",
-                    "Delhi",
-                    "Mumbai"
-                ],
-
+                options: ["Belur", "Goa", "Delhi", "Mumbai"],
                 answer: "Belur"
             },
 
             {
                 question: "When was Mysore State renamed Karnataka?",
-
-                options: [
-                    "1947",
-                    "1956",
-                    "1973",
-                    "1980"
-                ],
-
+                options: ["1947", "1956", "1973", "1980"],
                 answer: "1973"
+            },
+
+            {
+                question: "Who founded the Kadamba Dynasty?",
+                options: ["Mayurasharma", "Pulakeshin II", "Harihara I", "Vishnuvardhana"],
+                answer: "Mayurasharma"
+            },
+
+            {
+                question: "Which monument is famous in Bijapur (Vijayapura)?",
+                options: ["Gol Gumbaz", "Mysore Palace", "Charminar", "India Gate"],
+                answer: "Gol Gumbaz"
+            },
+
+            {
+                question: "Which river flows near Hampi?",
+                options: ["Kaveri", "Tungabhadra", "Krishna", "Godavari"],
+                answer: "Tungabhadra"
+            },
+
+            {
+                question: "Who was a famous ruler of the Vijayanagara Empire?",
+                options: ["Krishnadevaraya", "Ashoka", "Akbar", "Shivaji"],
+                answer: "Krishnadevaraya"
+            },
+
+            {
+                question: "Which temple is famous in Halebidu?",
+                options: ["Hoysaleswara Temple", "Meenakshi Temple", "Sun Temple", "Golden Temple"],
+                answer: "Hoysaleswara Temple"
+            },
+
+            {
+                question: "Which dynasty was famous for its detailed stone carvings?",
+                options: ["Hoysala Dynasty", "Mughal Dynasty", "Gupta Dynasty", "Maurya Dynasty"],
+                answer: "Hoysala Dynasty"
+            },
+
+            {
+                question: "Where is the famous Virupaksha Temple located?",
+                options: ["Hampi", "Mysuru", "Bengaluru", "Udupi"],
+                answer: "Hampi"
+            },
+
+            {
+                question: "Who was the brave queen of Kittur?",
+                options: ["Rani Lakshmibai", "Rani Chennamma", "Rani Padmini", "Rani Abbakka"],
+                answer: "Rani Chennamma"
+            },
+
+            {
+                question: "Which city is famous for Mysore Palace?",
+                options: ["Mysuru", "Dharwad", "Ballari", "Bidar"],
+                answer: "Mysuru"
+            },
+
+            {
+                question: "Which place is famous for the Chennakesava Temple?",
+                options: ["Belur", "Badami", "Hampi", "Gadag"],
+                answer: "Belur"
+            },
+
+            {
+                question: "Which dynasty ruled the Mysore Kingdom for a long period?",
+                options: ["Wadiyar Dynasty", "Kadamba Dynasty", "Rashtrakuta Dynasty", "Pallava Dynasty"],
+                answer: "Wadiyar Dynasty"
+            },
+
+            {
+                question: "Who was the famous Chalukya ruler known for defeating Harsha?",
+                options: ["Pulakeshin II", "Mayurasharma", "Vishnuvardhana", "Kempe Gowda"],
+                answer: "Pulakeshin II"
+            },
+
+            {
+                question: "Which place is famous for the rock-cut cave temples of Karnataka?",
+                options: ["Badami", "Mysuru", "Mandya", "Udupi"],
+                answer: "Badami"
+            },
+
+            {
+                question: "When is Karnataka Rajyotsava celebrated?",
+                options: ["15 August", "26 January", "1 November", "2 October"],
+                answer: "1 November"
+            },
+
+            {
+                question: "Which language is the official language of Karnataka?",
+                options: ["Tamil", "Telugu", "Kannada", "Malayalam"],
+                answer: "Kannada"
             }
 
         ];
 
+        const BEST_KEY = "heritageQuizBestScore";
+        const STAMP_KEY = "heritageStamps";
 
+        let activeQuestions = allQuestions.slice();
         let currentQuestion = 0;
-
         let totalScore = 0;
-
         let answered = false;
 
+        function updateBestBadge() {
+            const badge = document.getElementById("bestScoreBadge");
+            const saved = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+            if (badge) {
+                badge.textContent = saved ? `Best: ${saved.score}/${saved.total}` : "Best: —";
+            }
+        }
+
+        function setQuizMode(mode) {
+            if (mode === "quick") {
+                const copy = allQuestions.slice();
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                activeQuestions = copy.slice(0, 10);
+            } else {
+                activeQuestions = allQuestions.slice();
+            }
+            restartQuiz();
+        }
+
+        document.querySelectorAll(".mode-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".mode-btn").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+                btn.classList.add("active");
+                setQuizMode(btn.dataset.mode);
+            });
+        });
 
         function loadQuestion() {
 
@@ -461,27 +606,32 @@
 
             document.getElementById("feedback").innerText = "";
 
-            document.getElementById("nextBtn").style.display = "block";
-
             document.getElementById("nextBtn").disabled = true;
 
+            document.getElementById("nextBtn").innerText =
+                currentQuestion === activeQuestions.length - 1
+                    ? "FINISH QUIZ →"
+                    : "NEXT QUESTION →";
+
+            const pct = ((currentQuestion + 1) / activeQuestions.length) * 100;
+            document.getElementById("progressFill").style.width = pct + "%";
+
             document.getElementById("questionNumber").innerText =
-                "Question " + (currentQuestion + 1) + " of " + questions.length;
+                "Question " + (currentQuestion + 1) +
+                " of " + activeQuestions.length;
 
             document.getElementById("score").innerText =
                 "Score: " + totalScore;
 
-
-            const questionData = questions[currentQuestion];
+            const questionData = activeQuestions[currentQuestion];
 
             document.getElementById("question").innerText =
                 questionData.question;
 
-
-            const optionsContainer = document.getElementById("options");
+            const optionsContainer =
+                document.getElementById("options");
 
             optionsContainer.innerHTML = "";
-
 
             questionData.options.forEach(function(option) {
 
@@ -492,9 +642,7 @@
                 button.classList.add("option");
 
                 button.onclick = function() {
-
                     checkAnswer(button, option);
-
                 };
 
                 optionsContainer.appendChild(button);
@@ -502,7 +650,6 @@
             });
 
         }
-
 
         function checkAnswer(selectedButton, selectedAnswer) {
 
@@ -512,23 +659,21 @@
 
             answered = true;
 
-            const correctAnswer = questions[currentQuestion].answer;
+            const correctAnswer =
+                activeQuestions[currentQuestion].answer;
 
-            const allOptions = document.querySelectorAll(".option");
-
+            const allOptions =
+                document.querySelectorAll(".option");
 
             allOptions.forEach(function(button) {
 
                 button.disabled = true;
 
                 if (button.innerText === correctAnswer) {
-
                     button.classList.add("correct");
-
                 }
 
             });
-
 
             if (selectedAnswer === correctAnswer) {
 
@@ -537,7 +682,8 @@
                 document.getElementById("feedback").innerText =
                     "Correct answer! Well done!";
 
-                document.getElementById("feedback").style.color = "green";
+                document.getElementById("feedback").style.color =
+                    "green";
 
             } else {
 
@@ -546,10 +692,10 @@
                 document.getElementById("feedback").innerText =
                     "Wrong answer! Correct answer: " + correctAnswer;
 
-                document.getElementById("feedback").style.color = "red";
+                document.getElementById("feedback").style.color =
+                    "red";
 
             }
-
 
             document.getElementById("score").innerText =
                 "Score: " + totalScore;
@@ -557,7 +703,6 @@
             document.getElementById("nextBtn").disabled = false;
 
         }
-
 
         function nextQuestion() {
 
@@ -567,8 +712,7 @@
 
             currentQuestion++;
 
-
-            if (currentQuestion < questions.length) {
+            if (currentQuestion < activeQuestions.length) {
 
                 loadQuestion();
 
@@ -579,7 +723,6 @@
             }
 
         }
-
 
         function showResult() {
 
@@ -593,37 +736,65 @@
 
             document.querySelector(".quiz-info").style.display = "none";
 
+            document.getElementById("progressFill").style.width = "100%";
 
-            const result = document.getElementById("result");
-
-            result.style.display = "block";
-
+            document.getElementById("result").style.display = "block";
 
             document.getElementById("finalScore").innerText =
-                "Your Score: " + totalScore + " / " + questions.length;
+                "Your Score: " + totalScore + " / " + activeQuestions.length;
 
+            let percentage = (totalScore / activeQuestions.length) * 100;
 
             let message = "";
 
-            if (totalScore === 5) {
+            if (percentage === 100) {
 
                 message = "Excellent! You are a Heritage Expert!";
 
-            } else if (totalScore >= 3) {
+            } else if (percentage >= 75) {
+
+                message = "Outstanding! You have excellent knowledge of Karnataka Heritage!";
+
+            } else if (percentage >= 50) {
 
                 message = "Good job! Keep learning about Karnataka!";
 
+            } else if (percentage >= 25) {
+
+                message = "Nice try! Explore our heritage pages and improve your knowledge!";
+
             } else {
 
-                message = "Keep practising! Explore our heritage pages and try again.";
+                message = "Keep practising! Learn more about Karnataka's rich history and try again!";
 
             }
 
+            document.getElementById("resultMessage").innerText =
+                message;
 
-            document.getElementById("resultMessage").innerText = message;
+            const prevBest = JSON.parse(localStorage.getItem(BEST_KEY) || "null");
+            const prevRatio = prevBest ? prevBest.score / prevBest.total : -1;
+            if (percentage / 100 >= prevRatio) {
+                localStorage.setItem(BEST_KEY, JSON.stringify({
+                    score: totalScore,
+                    total: activeQuestions.length
+                }));
+            }
+            updateBestBadge();
+
+            const awardEl = document.getElementById("passportAward");
+            if (percentage >= 50) {
+                const stamps = JSON.parse(localStorage.getItem(STAMP_KEY) || "[]");
+                if (!stamps.includes("quiz-master")) {
+                    stamps.push("quiz-master");
+                    localStorage.setItem(STAMP_KEY, JSON.stringify(stamps));
+                }
+                awardEl.innerText = "Passport Stamp Unlocked: Quiz Explorer ✓ (Total Stamps: " + stamps.length + ")";
+            } else {
+                awardEl.innerText = "Score 50% or higher to unlock the Quiz Explorer passport stamp.";
+            }
 
         }
-
 
         function restartQuiz() {
 
@@ -641,12 +812,13 @@
 
             document.getElementById("result").style.display = "none";
 
+            document.getElementById("nextBtn").style.display = "block";
 
             loadQuestion();
 
         }
 
-
+        updateBestBadge();
         loadQuestion();
 
     </script>

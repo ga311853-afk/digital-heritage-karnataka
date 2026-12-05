@@ -26,6 +26,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         header h2 {
@@ -33,9 +38,31 @@
             letter-spacing: 2px;
         }
 
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .saved-badge {
+            background: rgba(214, 173, 96, 0.16);
+            border: 1px solid #d6ad60;
+            color: #f4d89b;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
         header a {
             color: white;
             text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #d6ad60;
         }
 
         .hero {
@@ -56,6 +83,7 @@
         .hero h1 {
             font-size: 45px;
             margin-bottom: 12px;
+            letter-spacing: 2px;
         }
 
         .hero p {
@@ -65,12 +93,12 @@
         .section {
             max-width: 1100px;
             margin: auto;
-            padding: 50px 25px;
+            padding: 55px 25px;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
         }
 
         .heading h2 {
@@ -79,13 +107,98 @@
             margin-bottom: 10px;
         }
 
+        .heading p {
+            color: #666;
+        }
+
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .controls-bar input {
+            padding: 10px 15px;
+            border: 1px solid #c9b28b;
+            border-radius: 6px;
+            background: #fff;
+            min-width: 230px;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            padding: 9px 15px;
+            border: 1px solid #8b5e25;
+            background: #fff;
+            color: #8b5e25;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #8b5e25;
+            color: #fff;
+        }
+
         .story-card {
             background: white;
-            padding: 28px;
+            padding: 28px 30px;
             margin-bottom: 25px;
             border-radius: 10px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             border-left: 5px solid #b88945;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+        }
+
+        .story-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .story-number {
+            display: inline-block;
+            background: #8b5e25;
+            color: white;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .bookmark-btn {
+            background: #f5ead8;
+            color: #8b5e25;
+            border: 1px solid #d4b483;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .bookmark-btn.saved {
+            background: #8b5e25;
+            color: #fff;
+            border-color: #8b5e25;
         }
 
         .story-card h3 {
@@ -96,14 +209,49 @@
 
         .story-card p {
             margin-bottom: 10px;
+            color: #555;
+            text-align: justify;
         }
 
         .story-tag {
             display: inline-block;
             color: #8b5e25;
+            background: #f5ead8;
+            padding: 5px 13px;
+            border-radius: 20px;
             font-weight: bold;
-            margin-top: 8px;
-            font-size: 14px;
+            margin-top: 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 24px;
+            font-size: 15px;
+        }
+
+        .quote-section {
+            background: #20170f;
+            color: white;
+            text-align: center;
+            padding: 45px 25px;
+            margin-top: 20px;
+        }
+
+        .quote-section h2 {
+            color: #d6ad60;
+            margin-bottom: 12px;
+            font-size: 27px;
+        }
+
+        .quote-section p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
+            color: #eee;
         }
 
         .back-btn {
@@ -114,6 +262,11 @@
             text-decoration: none;
             border-radius: 5px;
             margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #20170f;
         }
 
         footer {
@@ -121,15 +274,32 @@
             color: white;
             text-align: center;
             padding: 22px;
+            border-top: 1px solid #5b452d;
         }
 
         @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
             .hero h1 {
                 font-size: 32px;
             }
 
+            .hero p {
+                font-size: 15px;
+            }
+
             .story-card {
                 padding: 20px;
+            }
+
+            .story-card h3 {
+                font-size: 20px;
+            }
+
+            .heading h2 {
+                font-size: 27px;
             }
         }
     </style>
@@ -139,9 +309,11 @@
 
     <header>
         <h2>HERITAGE</h2>
-        <a href="index.html">← Back to Home</a>
+        <div class="header-right">
+            <span class="saved-badge" id="savedStoriesBadge">Saved: 0</span>
+            <a href="index.html">← Back to Home</a>
+        </div>
     </header>
-
 
     <section class="hero">
         <div>
@@ -150,108 +322,273 @@
         </div>
     </section>
 
-
     <section class="section">
 
         <div class="heading">
             <h2>Stories from the Past</h2>
-            <p>Explore the kingdoms, rulers and cultural achievements of Karnataka.</p>
+            <p>Explore the kingdoms, rulers, brave personalities and cultural achievements of Karnataka.</p>
         </div>
 
+        <div class="controls-bar">
+            <input type="text" id="storySearch" placeholder="Search stories (e.g. Hampi, Chennamma, Hoysala)...">
+            <button type="button" class="filter-btn active" data-category="all">ALL (8)</button>
+            <button type="button" class="filter-btn" data-category="kingdoms">KINGDOMS & DYNASTIES</button>
+            <button type="button" class="filter-btn" data-category="heritage">HERITAGE & ARCHITECTURE</button>
+            <button type="button" class="filter-btn" data-category="personalities">PERSONALITIES</button>
+        </div>
 
-        <div class="story-card">
+        <div id="storiesList">
 
-            <h3>1. The Rise of Vijayanagara Empire</h3>
+            <div class="story-card" data-id="story-1" data-category="kingdoms">
+                <div class="story-top">
+                    <span class="story-number">01</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Rise of Vijayanagara Empire</h3>
+                <p>
+                    The Vijayanagara Empire was established in 1336 by
+                    Harihara I and Bukka Raya I. It became one of the
+                    most powerful kingdoms in South Indian history.
+                    Hampi served as its capital and developed into a
+                    major centre of trade, art, literature and culture.
+                    The empire is remembered for its magnificent temples,
+                    markets and remarkable architecture.
+                </p>
+                <span class="story-tag">HISTORICAL KINGDOM</span>
+            </div>
 
-            <p>
-                The Vijayanagara Empire was established in 1336 by
-                Harihara I and Bukka Raya I. It became one of the
-                important kingdoms in South Indian history.
-                Hampi served as its capital and developed into a
-                major centre of trade, art and culture.
-            </p>
+            <div class="story-card" data-id="story-2" data-category="heritage">
+                <div class="story-top">
+                    <span class="story-number">02</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Glory of Hampi</h3>
+                <p>
+                    Hampi was once the magnificent capital of the
+                    Vijayanagara Empire. It is famous for its ancient
+                    temples, stone chariot, royal buildings and historic
+                    market streets. The Virupaksha Temple and Vittala
+                    Temple are important monuments of Hampi.
+                    Today, Hampi is recognised as a UNESCO World
+                    Heritage Site and attracts visitors from around
+                    the world.
+                </p>
+                <span class="story-tag">ANCIENT HERITAGE</span>
+            </div>
 
-            <span class="story-tag">HISTORICAL KINGDOM</span>
+            <div class="story-card" data-id="story-3" data-category="kingdoms">
+                <div class="story-top">
+                    <span class="story-number">03</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Great Chalukya Rulers</h3>
+                <p>
+                    The Chalukyas played an important role in the
+                    history of Karnataka. They encouraged art,
+                    literature, religion and temple construction.
+                    Badami was an important capital of the Early
+                    Chalukyas. Aihole, Badami and Pattadakal became
+                    famous centres of temple architecture.
+                    Their contribution helped shape the architectural
+                    heritage of Karnataka.
+                </p>
+                <span class="story-tag">ROYAL DYNASTY</span>
+            </div>
+
+            <div class="story-card" data-id="story-4" data-category="heritage">
+                <div class="story-top">
+                    <span class="story-number">04</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Art of Hoysala Architecture</h3>
+                <p>
+                    The Hoysala rulers encouraged beautiful temple
+                    construction between the 11th and 14th centuries.
+                    Their temples are famous for detailed stone carvings,
+                    sculptures and star-shaped platforms.
+                    The Chennakesava Temple at Belur and
+                    Hoysaleswara Temple at Halebidu are outstanding
+                    examples of Hoysala architecture.
+                </p>
+                <span class="story-tag">ART AND ARCHITECTURE</span>
+            </div>
+
+            <div class="story-card" data-id="story-5" data-category="heritage">
+                <div class="story-top">
+                    <span class="story-number">05</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Royal History of Mysore</h3>
+                <p>
+                    The Wadiyar dynasty played an important role in
+                    the development of the Kingdom of Mysore.
+                    The rulers supported education, music, art,
+                    science and cultural activities.
+                    Mysore became well known for its royal traditions
+                    and celebrations. Mysore Palace remains a famous
+                    symbol of its royal heritage.
+                </p>
+                <span class="story-tag">ROYAL HERITAGE</span>
+            </div>
+
+            <div class="story-card" data-id="story-6" data-category="personalities">
+                <div class="story-top">
+                    <span class="story-number">06</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Courage of Rani Chennamma</h3>
+                <p>
+                    Rani Chennamma was the brave Queen of Kittur.
+                    She is remembered for resisting British rule
+                    in 1824. She led her forces with courage and
+                    became an important symbol of resistance
+                    against colonial rule. Her bravery continues
+                    to inspire generations of people in Karnataka.
+                </p>
+                <span class="story-tag">BRAVE PERSONALITY</span>
+            </div>
+
+            <div class="story-card" data-id="story-7" data-category="kingdoms">
+                <div class="story-top">
+                    <span class="story-number">07</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Beginning of the Kadamba Dynasty</h3>
+                <p>
+                    The Kadamba dynasty was founded by Mayurasharma
+                    in the 4th century CE. Banavasi served as its
+                    capital and became an important historical centre.
+                    The Kadambas played a significant role in the
+                    early political and cultural history of Karnataka.
+                    They are also remembered for their contribution
+                    to the development of Kannada.
+                </p>
+                <span class="story-tag">ANCIENT DYNASTY</span>
+            </div>
+
+            <div class="story-card" data-id="story-8" data-category="personalities">
+                <div class="story-top">
+                    <span class="story-number">08</span>
+                    <button type="button" class="bookmark-btn">☆ Save Story</button>
+                </div>
+                <h3>The Legacy of Kempe Gowda</h3>
+                <p>
+                    Kempe Gowda I is remembered as the founder of
+                    Bengaluru. He developed the city in the 16th
+                    century and constructed important forts and
+                    watchtowers. His planning helped Bengaluru
+                    grow into an important settlement.
+                    Today, he is remembered as one of the
+                    significant historical personalities of Karnataka.
+                </p>
+                <span class="story-tag">HISTORICAL PERSONALITY</span>
+            </div>
 
         </div>
 
+        <p class="no-results" id="storyNoResults">No matching story found.</p>
 
-        <div class="story-card">
-
-            <h3>2. The Glory of Hampi</h3>
-
-            <p>
-                Hampi was once the magnificent capital of the
-                Vijayanagara Empire. Its temples, stone chariots,
-                markets and monuments reflect the artistic and
-                architectural achievements of that period.
-            </p>
-
-            <span class="story-tag">ANCIENT HERITAGE</span>
-
+        <div style="text-align:center;">
+            <a href="index.html#explore" class="back-btn">
+                ← Back to Explore Heritage
+            </a>
         </div>
-
-
-        <div class="story-card">
-
-            <h3>3. The Great Chalukya Rulers</h3>
-
-            <p>
-                The Chalukyas played an important role in the
-                history of Karnataka. They supported art,
-                literature and temple construction.
-                Badami, Aihole and Pattadakal are important
-                centres associated with Chalukyan architecture.
-            </p>
-
-            <span class="story-tag">ROYAL DYNASTY</span>
-
-        </div>
-
-
-        <div class="story-card">
-
-            <h3>4. The Art of Hoysala Architecture</h3>
-
-            <p>
-                The Hoysala rulers encouraged beautiful temple
-                construction. Their temples are famous for detailed
-                stone carvings, sculptures and star-shaped platforms.
-                Belur and Halebidu are well-known examples.
-            </p>
-
-            <span class="story-tag">ART AND ARCHITECTURE</span>
-
-        </div>
-
-
-        <div class="story-card">
-
-            <h3>5. The Royal History of Mysore</h3>
-
-            <p>
-                The Wadiyar dynasty played an important role in
-                the development of the Kingdom of Mysore.
-                The rulers supported education, music, art and
-                cultural activities. Mysore Palace remains a
-                famous symbol of its royal heritage.
-            </p>
-
-            <span class="story-tag">ROYAL HERITAGE</span>
-
-        </div>
-
-
-        <a href="index.html#explore" class="back-btn">
-            ← Back to Explore Heritage
-        </a>
 
     </section>
 
+    <section class="quote-section">
+        <h2>Preserving Our Glorious Past</h2>
+        <p>
+            Every monument tells a story, every kingdom leaves a legacy,
+            and every historical achievement becomes a part of our heritage.
+            Let us discover, preserve and celebrate Karnataka's rich history.
+        </p>
+    </section>
 
     <footer>
         <p>Digital Heritage Karnataka | Discover. Preserve. Experience.</p>
     </footer>
+
+    <script>
+        const STORAGE_KEY = "savedHeritageStories";
+        const storySearch = document.getElementById("storySearch");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const storyCards = document.querySelectorAll(".story-card");
+        const noResultsEl = document.getElementById("storyNoResults");
+        const badgeEl = document.getElementById("savedStoriesBadge");
+
+        let activeCategory = "all";
+        let savedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+        function updateBookmarksUI() {
+            storyCards.forEach(function (card) {
+                const id = card.dataset.id;
+                const btn = card.querySelector(".bookmark-btn");
+                const isSaved = savedIds.includes(id);
+                if (btn) {
+                    btn.classList.toggle("saved", isSaved);
+                    btn.textContent = isSaved ? "★ Saved" : "☆ Save Story";
+                }
+            });
+            if (badgeEl) {
+                badgeEl.textContent = `Saved: ${savedIds.length}`;
+            }
+        }
+
+        storyCards.forEach(function (card) {
+            const id = card.dataset.id;
+            const btn = card.querySelector(".bookmark-btn");
+            if (btn) {
+                btn.addEventListener("click", function () {
+                    if (savedIds.includes(id)) {
+                        savedIds = savedIds.filter(function (item) { return item !== id; });
+                    } else {
+                        savedIds.push(id);
+                    }
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
+                    updateBookmarksUI();
+                });
+            }
+        });
+
+        function filterStories() {
+            const query = (storySearch ? storySearch.value : "").toLowerCase().trim();
+            let visibleCount = 0;
+
+            storyCards.forEach(function (card) {
+                const text = card.textContent.toLowerCase();
+                const cat = card.dataset.category;
+                const matchesSearch = !query || text.includes(query);
+                const matchesCat = activeCategory === "all" || cat === activeCategory;
+
+                if (matchesSearch && matchesCat) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (noResultsEl) {
+                noResultsEl.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        if (storySearch) {
+            storySearch.addEventListener("input", filterStories);
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                filterBtns.forEach(function (b) { b.classList.remove("active"); });
+                btn.classList.add("active");
+                activeCategory = btn.dataset.category;
+                filterStories();
+            });
+        });
+
+        updateBookmarksUI();
+    </script>
 
 </body>
 </html>

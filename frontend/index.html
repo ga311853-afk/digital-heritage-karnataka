@@ -4,426 +4,580 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Heritage Karnataka</title>
+    <title>Digital Heritage Karnataka | Explore Karnataka's History</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .district-image-box {
+            width: 100%;
+            height: 175px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #eee7d9;
+        }
+
+        .district-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .district-card:hover .district-image {
+            transform: scale(1.08);
+        }
+
+        .district-info {
+            position: relative;
+        }
+
+        .district-card {
+            padding: 15px;
+        }
+
+        .district-card h3 {
+            margin-top: 15px;
+        }
+
+        .toggle-districts-wrap {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 650px) {
+            .district-image-box {
+                height: 200px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <!-- NAVIGATION -->
     <nav class="navbar">
-
-        <div class="logo">
-            <h2>HERITAGE</h2>
-            <span>DIGITAL KARNATAKA</span>
-        </div>
+        <a href="#home" class="logo">
+            <span class="logo-icon">🏛</span>
+            <div>
+                <strong>HERITAGE</strong>
+                <small>DIGITAL KARNATAKA</small>
+            </div>
+        </a>
 
         <ul class="nav-links">
             <li><a href="#home">HOME</a></li>
             <li><a href="#explore">EXPLORE</a></li>
+            <li><a href="#districts">DISTRICTS</a></li>
             <li><a href="dynasty.html">DYNASTY</a></li>
             <li><a href="stories.html">STORIES</a></li>
             <li><a href="#documentation">DOCUMENTATION</a></li>
-            <li><a href="#about">ABOUT</a></li>
             <li><a href="#virtual">VIRTUAL TOURS</a></li>
         </ul>
-
     </nav>
 
-
-    <!-- HOME SECTION -->
+    <!-- HERO -->
     <section class="hero" id="home">
-
         <div class="hero-content">
+            <span class="eyebrow">WELCOME TO DIGITAL HERITAGE KARNATAKA</span>
 
-            <p class="hero-small">
-                WELCOME TO DIGITAL HERITAGE KARNATAKA
-            </p>
+            <h1>
+                DISCOVER.<br>
+                PRESERVE.<br>
+                EXPERIENCE.
+            </h1>
 
-            <h1>DISCOVER. PRESERVE. EXPERIENCE.</h1>
-
-            <h2>
-                Digital Heritage Documentation & Immersive Virtual Tours
-            </h2>
+            <h2>Explore the Timeless Heritage of Karnataka</h2>
 
             <p>
-                Explore the magnificent history, culture, architecture
-                and traditions of Karnataka.
+                Journey through ancient kingdoms, magnificent monuments,
+                forgotten stories and the cultural treasures of Karnataka.
             </p>
 
-            <a href="#explore" class="hero-btn">
-                START YOUR JOURNEY →
+            <a href="#districts" class="journey-btn">
+                EXPLORE KARNATAKA →
             </a>
-
         </div>
 
+        <div class="hero-bottom">
+            <span>31 DISTRICTS</span>
+            <span>RICH HISTORY</span>
+            <span>ONE CULTURAL LEGACY</span>
+        </div>
     </section>
 
+    <!-- INTRODUCTION -->
+    <section class="intro-section">
+        <div class="section-heading">
+            <span>THE LAND OF HISTORY</span>
+            <h2>A Journey Through Karnataka</h2>
+            <p>
+                From the ancient temples of Hampi to the royal palaces of
+                Mysuru, Karnataka holds centuries of history, art,
+                architecture and traditions.
+            </p>
+        </div>
 
-    <!-- EXPLORE HERITAGE -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>31</h3>
+                <p>Districts</p>
+            </div>
+            <div class="stat-box">
+                <h3>6</h3>
+                <p>Heritage Regions</p>
+            </div>
+            <div class="stat-box">
+                <h3>1000+</h3>
+                <p>Years of History</p>
+            </div>
+            <div class="stat-box">
+                <h3>∞</h3>
+                <p>Cultural Stories</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTRICT EXPLORER -->
+    <section class="district-section" id="districts">
+
+        <div class="section-heading">
+            <span>EXPLORE EVERY CORNER</span>
+            <h2>Discover Karnataka District by District</h2>
+            <p>
+                Every district has a unique story. Explore historical
+                places, ancient monuments and cultural heritage across
+                Karnataka.
+            </p>
+        </div>
+
+        <div class="district-search">
+            <input
+                type="text"
+                id="districtSearch"
+                placeholder="Search district or heritage place..."
+            >
+        </div>
+
+        <div class="region-filters">
+            <button class="region-btn active" data-region="all">ALL REGIONS</button>
+            <button class="region-btn" data-region="North Karnataka">NORTH KARNATAKA</button>
+            <button class="region-btn" data-region="South Karnataka">SOUTH KARNATAKA</button>
+            <button class="region-btn" data-region="Central Karnataka">CENTRAL KARNATAKA</button>
+            <button class="region-btn" data-region="Coastal Karnataka">COASTAL KARNATAKA</button>
+            <button class="region-btn" data-region="Malnad Karnataka">MALNAD</button>
+            <button class="region-btn" data-region="Kalyana Karnataka">KALYANA KARNATAKA</button>
+        </div>
+
+        <div class="district-grid" id="districtGrid"></div>
+
+        <div class="toggle-districts-wrap">
+            <button type="button" id="toggleDistrictsBtn" class="journey-btn">
+                SHOW ALL 31 DISTRICTS →
+            </button>
+        </div>
+
+        <p id="districtNoResults" class="no-results">
+            No matching district found.
+        </p>
+    </section>
+
+    <!-- FEATURED HERITAGE -->
     <section class="explore-section" id="explore">
 
         <div class="section-heading">
-
-            <p>EXPLORE OUR HERITAGE</p>
-
+            <span>FEATURED HERITAGE DESTINATIONS</span>
             <h2>Stories Carved in Stone</h2>
-
-            <span>
-                Discover the magnificent historical places that make
-                Karnataka unique.
-            </span>
-
+            <p>
+                Explore some of the magnificent historical landmarks
+                that represent Karnataka's glorious past.
+            </p>
         </div>
 
+        <div class="place-cards">
 
-        <!-- SEARCH -->
-        <div class="search-container">
-
-            <input
-                type="text"
-                id="heritageSearch"
-                placeholder="Search historical places..."
-            >
-
-        </div>
-
-
-        <!-- PLACE CARDS -->
-        <div class="place-cards" id="placeCards">
-
-            <!-- HAMPI -->
             <div class="place-card">
-
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg"
-                    alt="Virupaksha Temple Hampi"
+                    alt="Hampi Virupaksha Temple"
                 >
-
                 <div class="card-content">
-
+                    <span class="place-number">01 / VIJAYANAGARA</span>
                     <h3>Hampi</h3>
-
                     <p>
-                        Explore the magnificent ruins and temples
-                        of the Vijayanagara Empire.
+                        Discover the magnificent ruins of the
+                        Vijayanagara Empire, ancient temples and
+                        remarkable stone monuments.
                     </p>
-
-                    <a href="hampi.html">
-                        VIEW DETAILS →
-                    </a>
-
+                    <a href="hampi.html">EXPLORE HAMPI →</a>
                 </div>
-
             </div>
 
-
-            <!-- BADAMI -->
             <div class="place-card">
-
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg"
                     alt="Badami Cave Temples"
                 >
-
                 <div class="card-content">
-
+                    <span class="place-number">02 / BAGALKOT</span>
                     <h3>Badami</h3>
-
                     <p>
-                        Discover the ancient rock-cut cave temples
-                        and Chalukyan architecture.
+                        Explore extraordinary rock-cut cave temples,
+                        ancient sculptures and Chalukyan architecture.
                     </p>
-
-                    <a href="badami.html">
-                        VIEW DETAILS →
-                    </a>
-
+                    <a href="badami.html">EXPLORE BADAMI →</a>
                 </div>
-
             </div>
 
-
-            <!-- MYSORE PALACE -->
             <div class="place-card">
-
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg"
                     alt="Mysore Palace"
                 >
-
                 <div class="card-content">
-
+                    <span class="place-number">03 / MYSURU</span>
                     <h3>Mysore Palace</h3>
-
                     <p>
-                        Experience the royal history and beautiful
-                        architecture of Mysuru.
+                        Experience royal heritage, magnificent halls
+                        and the architectural beauty of Mysuru Palace.
                     </p>
-
-                    <a href="mysore.html">
-                        VIEW DETAILS →
-                    </a>
-
+                    <a href="mysore.html">EXPLORE MYSORE →</a>
                 </div>
-
             </div>
 
         </div>
-
-
-        <p id="noResults" style="display:none; text-align:center; margin-top:25px;">
-            No heritage places found.
-        </p>
-
     </section>
 
-
-    <!-- DOCUMENTATION SECTION -->
-    <section class="documentation-section" id="documentation">
-
+    <!-- HERITAGE HIGHLIGHTS -->
+    <section class="highlights-section">
         <div class="section-heading">
-
-            <p>DISCOVER THE PAST</p>
-
-            <h2>Heritage Documentation</h2>
-
-            <span>
-                Learn about Karnataka's historical treasures through
-                digital documentation.
-            </span>
-
+            <span>MORE THAN MONUMENTS</span>
+            <h2>What Makes Karnataka Special?</h2>
         </div>
 
+        <div class="highlight-grid">
+            <div class="highlight-card">
+                <div>🏰</div>
+                <h3>Ancient Forts</h3>
+                <p>Discover historic forts and the stories of powerful kingdoms.</p>
+            </div>
+
+            <div class="highlight-card">
+                <div>🛕</div>
+                <h3>Temple Architecture</h3>
+                <p>Explore beautiful temples, sculptures and traditional architectural styles.</p>
+            </div>
+
+            <div class="highlight-card">
+                <div>👑</div>
+                <h3>Royal Kingdoms</h3>
+                <p>Learn about the dynasties and rulers who shaped Karnataka's history.</p>
+            </div>
+
+            <div class="highlight-card">
+                <div>🎭</div>
+                <h3>Culture & Traditions</h3>
+                <p>Discover Karnataka's traditional art, festivals, music and cultural heritage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTATION -->
+    <section class="documentation-section" id="documentation">
+        <div class="section-heading">
+            <span>DISCOVER THE PAST</span>
+            <h2>Heritage Documentation</h2>
+            <p>
+                Learn about Karnataka's historical treasures
+                through digital documentation.
+            </p>
+        </div>
 
         <div class="documentation-cards">
 
-
-            <!-- HISTORICAL STORIES -->
             <div class="doc-card">
-
+                <div class="doc-icon">📜</div>
                 <h3>Historical Stories</h3>
-
-                <p>
-                    Discover interesting stories about ancient kingdoms,
-                    rulers and historical places.
-                </p>
-
-                <a href="stories.html">
-                    EXPLORE STORIES →
-                </a>
-
+                <p>Discover interesting stories about ancient kingdoms, rulers and historical places.</p>
+                <a href="stories.html">EXPLORE STORIES →</a>
             </div>
 
-
-            <!-- ARCHITECTURE DETAILS -->
             <div class="doc-card">
-
+                <div class="doc-icon">🏛️</div>
                 <h3>Architecture Details</h3>
-
-                <p>
-                    Explore traditional architecture, monuments,
-                    sculptures and ancient structures.
-                </p>
-
-                <a href="architecture.html">
-                    EXPLORE ARCHITECTURE →
-                </a>
-
+                <p>Explore traditional architecture, monuments, sculptures and ancient structures.</p>
+                <a href="architecture.html">EXPLORE ARCHITECTURE →</a>
             </div>
 
-
-            <!-- FAMOUS PERSONALITIES -->
             <div class="doc-card">
-
+                <div class="doc-icon">👑</div>
                 <h3>Famous Personalities</h3>
-
-                <p>
-                    Learn about famous kings, leaders and personalities
-                    who shaped Karnataka's history.
-                </p>
-
-                <a href="personalities.html">
-                    EXPLORE PERSONALITIES →
-                </a>
-
+                <p>Learn about famous kings, queens, leaders and personalities of Karnataka.</p>
+                <a href="personalities.html">EXPLORE PERSONALITIES →</a>
             </div>
 
-
-            <!-- HISTORICAL TIMELINE -->
             <div class="doc-card">
-
+                <div class="doc-icon">⌛</div>
                 <h3>Historical Timeline</h3>
-
-                <p>
-                    Understand important historical events and
-                    dynasties through a timeline.
-                </p>
-
-                <a href="timeline.html">
-                    EXPLORE TIMELINE →
-                </a>
-
+                <p>Understand important historical events and dynasties through a timeline.</p>
+                <a href="timeline.html">EXPLORE TIMELINE →</a>
             </div>
 
-
-            <!-- HERITAGE LEARNING AND QUIZ -->
             <div class="doc-card">
-
+                <div class="doc-icon">🎯</div>
                 <h3>Heritage Learning & Quiz</h3>
-
-                <p>
-                    Test your knowledge about Karnataka's history
-                    through interesting quiz questions.
-                </p>
-
-                <a href="quiz.html">
-                    START QUIZ →
-                </a>
-
+                <p>Test your knowledge about Karnataka's history through interesting questions.</p>
+                <a href="quiz.html">START QUIZ →</a>
             </div>
 
         </div>
-
     </section>
 
+    <!-- VIRTUAL TOUR -->
+    <section class="virtual-section" id="virtual">
+        <div class="virtual-content">
+            <span>EXPERIENCE HISTORY</span>
+            <h2>Travel Through Time</h2>
+            <p>
+                Imagine walking through ancient monuments,
+                exploring magnificent temples and discovering
+                the history behind every stone.
+            </p>
+            <a href="#explore" class="journey-btn">
+                EXPLORE HERITAGE PLACES →
+            </a>
+        </div>
+    </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ABOUT -->
     <section class="about-section" id="about">
-
         <div class="section-heading">
-
-            <p>OUR PURPOSE</p>
-
-            <h2>About Our Project</h2>
-
+            <span>OUR PURPOSE</span>
+            <h2>About Digital Heritage Karnataka</h2>
         </div>
 
-
         <div class="about-content">
-
             <p>
-                Digital Heritage Karnataka is a platform designed
-                to document, preserve and showcase the rich cultural
-                and historical heritage of Karnataka.
+                Digital Heritage Karnataka is a digital platform
+                designed to document, preserve and showcase the
+                rich historical and cultural heritage of Karnataka.
             </p>
 
             <p>
-                The platform provides information about historical
-                monuments, ancient architecture, famous personalities
-                and cultural traditions.
+                The platform brings together information about
+                historical monuments, ancient architecture,
+                famous personalities, dynasties and traditions.
             </p>
 
             <p>
                 Our aim is to make heritage information accessible
-                to students, researchers and visitors through a
-                digital platform.
+                to students, researchers and visitors through
+                digital technology.
             </p>
-
         </div>
-
     </section>
-
-
-    <!-- VIRTUAL TOURS -->
-    <section class="virtual-section" id="virtual">
-
-        <div class="section-heading">
-
-            <p>EXPERIENCE HISTORY</p>
-
-            <h2>Virtual Heritage Tours</h2>
-
-            <span>
-                Explore Karnataka's historical places and experience
-                their beauty through digital technology.
-            </span>
-
-        </div>
-
-
-        <div class="virtual-content">
-
-            <h3>Travel Through History</h3>
-
-            <p>
-                Discover historical monuments, temples and royal
-                structures from anywhere through our digital
-                heritage platform.
-            </p>
-
-            <a href="#explore" class="hero-btn">
-                EXPLORE PLACES →
-            </a>
-
-        </div>
-
-    </section>
-
 
     <!-- FOOTER -->
     <footer>
-
         <h2>DIGITAL HERITAGE KARNATAKA</h2>
-
         <p>Discover. Preserve. Experience.</p>
-
-        <p>
-            © 2026 Digital Heritage Karnataka. All Rights Reserved.
-        </p>
-
+        <p>Exploring the history of Karnataka, one district at a time.</p>
+        <p>© 2026 Digital Heritage Karnataka. All Rights Reserved.</p>
     </footer>
 
-
-    <!-- SEARCH FUNCTION -->
+    <!-- JAVASCRIPT -->
     <script>
+        const districts = [
+            { name: "Bagalkot", region: "North Karnataka", heritage: "Badami Cave Temples, Aihole, Pattadakal" },
+            { name: "Ballari", region: "Central Karnataka", heritage: "Ballari Fort" },
+            { name: "Belagavi", region: "North Karnataka", heritage: "Belagavi Fort, Kittur" },
+            { name: "Bengaluru Rural", region: "South Karnataka", heritage: "Devanahalli Fort" },
+            { name: "Bengaluru Urban", region: "South Karnataka", heritage: "Bengaluru Fort, Tipu Sultan's Summer Palace" },
+            { name: "Bidar", region: "Kalyana Karnataka", heritage: "Bidar Fort, Bahmani Monuments" },
+            { name: "Chamarajanagar", region: "South Karnataka", heritage: "Male Mahadeshwara Hills, Chamarajeshwara Temple" },
+            { name: "Chikkaballapur", region: "South Karnataka", heritage: "Nandi Hills, Bhoga Nandeeshwara Temple" },
+            { name: "Chikkamagaluru", region: "Malnad Karnataka", heritage: "Amrutesvara Temple, Belavadi" },
+            { name: "Chitradurga", region: "Central Karnataka", heritage: "Chitradurga Fort" },
+            { name: "Dakshina Kannada", region: "Coastal Karnataka", heritage: "Mangaladevi Temple, Kadri Manjunath Temple" },
+            { name: "Davanagere", region: "Central Karnataka", heritage: "Santhebennur Pushkarani" },
+            { name: "Dharwad", region: "North Karnataka", heritage: "Chandramouleshwara Temple, Unkal" },
+            { name: "Gadag", region: "North Karnataka", heritage: "Trikuteshwara Temple, Lakkundi" },
+            { name: "Hassan", region: "South Karnataka", heritage: "Belur Chennakeshava Temple, Halebidu" },
+            { name: "Haveri", region: "North Karnataka", heritage: "Galageshwara Temple, Bankapura" },
+            { name: "Kalaburagi", region: "Kalyana Karnataka", heritage: "Gulbarga Fort, Khwaja Bande Nawaz Dargah" },
+            { name: "Kodagu", region: "Malnad Karnataka", heritage: "Madikeri Fort, Omkareshwara Temple" },
+            { name: "Kolar", region: "South Karnataka", heritage: "Kolaramma Temple, Someshwara Temple" },
+            { name: "Koppal", region: "North Karnataka", heritage: "Koppal Fort, Anegundi" },
+            { name: "Mandya", region: "South Karnataka", heritage: "Melukote, Srirangapatna" },
+            { name: "Mysuru", region: "South Karnataka", heritage: "Mysore Palace, Chamundi Hills" },
+            { name: "Raichur", region: "Kalyana Karnataka", heritage: "Raichur Fort, Maski" },
+            { name: "Ramanagara", region: "South Karnataka", heritage: "Ramadevara Betta" },
+            { name: "Shivamogga", region: "Malnad Karnataka", heritage: "Keladi, Ikkeri" },
+            { name: "Tumakuru", region: "South Karnataka", heritage: "Devarayanadurga, Siddaganga" },
+            { name: "Udupi", region: "Coastal Karnataka", heritage: "Udupi Sri Krishna Temple" },
+            { name: "Uttara Kannada", region: "Coastal Karnataka", heritage: "Mirjan Fort, Banavasi" },
+            { name: "Vijayapura", region: "North Karnataka", heritage: "Gol Gumbaz, Ibrahim Rauza" },
+            { name: "Vijayanagara", region: "Central Karnataka", heritage: "Hampi, Virupaksha Temple" },
+            { name: "Yadgir", region: "Kalyana Karnataka", heritage: "Yadgir Fort, Shahapur Fort" }
+        ];
 
-        const searchInput = document.getElementById("heritageSearch");
+        const districtImages = {
+            "Bagalkot": "https://commons.wikimedia.org/wiki/Special:FilePath/WV_banner_Bagalkot_district_Pattadakal_monuments.jpg",
+            "Ballari": "https://commons.wikimedia.org/wiki/Special:FilePath/Bellary_Fort.jpg",
+            "Belagavi": "https://commons.wikimedia.org/wiki/Special:FilePath/Kittur_fort.jpeg",
+            "Bengaluru Rural": "https://commons.wikimedia.org/wiki/Special:FilePath/Devanahalli_Fort.jpg",
+            "Bengaluru Urban": "https://commons.wikimedia.org/wiki/Special:FilePath/Bangalore_Palace.jpg",
+            "Bidar": "https://commons.wikimedia.org/wiki/Special:FilePath/WV_banner_Bidar_district_Bidar_fort.jpg",
+            "Chamarajanagar": "https://commons.wikimedia.org/wiki/Special:FilePath/Bandipur_National_Park.jpg",
+            "Chikkaballapur": "https://commons.wikimedia.org/wiki/Special:FilePath/Bhoganandeeshwara_Temple_in_Chikkabalapur.jpg",
+            "Chikkamagaluru": "https://commons.wikimedia.org/wiki/Special:FilePath/Mullayanagiri_in_Chikmagalur_district_of_Karnataka.jpg",
+            "Chitradurga": "https://commons.wikimedia.org/wiki/Special:FilePath/WV_banner_Chitradurga_district_Chitradurga_fortress_entrance.jpg",
+            "Dakshina Kannada": "https://commons.wikimedia.org/wiki/Special:FilePath/Kudroli_temple_decorated_during_festival.jpg",
+            "Davanagere": "https://commons.wikimedia.org/wiki/Special:FilePath/Santhebennur_Pushkarani_1.jpg",
+            "Dharwad": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Chandramauleshwara_Temple.jpg",
+            "Gadag": "https://commons.wikimedia.org/wiki/Special:FilePath/Trikuteshwara_Temple_Gadag.jpg",
+            "Hassan": "https://commons.wikimedia.org/wiki/Special:FilePath/Belur_temple_karnataka.jpg",
+            "Haveri": "https://commons.wikimedia.org/wiki/Special:FilePath/A_view_from_the_entrance_of_the_Tarakeshwara_temple_at_Hangal.JPG",
+            "Kalaburagi": "https://commons.wikimedia.org/wiki/Special:FilePath/Gulbarga_Fort.jpg",
+            "Kodagu": "https://commons.wikimedia.org/wiki/Special:FilePath/Madikeri_Fort,_Kodagu.jpg",
+            "Kolar": "https://commons.wikimedia.org/wiki/Special:FilePath/Kolaramma_temple.jpg",
+            "Koppal": "https://commons.wikimedia.org/wiki/Special:FilePath/Koppal_Fort.jpg",
+            "Mandya": "https://commons.wikimedia.org/wiki/Special:FilePath/Melkote_temple.jpg",
+            "Mysuru": "https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg",
+            "Raichur": "https://commons.wikimedia.org/wiki/Special:FilePath/Raichur_Fort_1.jpg",
+            "Ramanagara": "https://commons.wikimedia.org/wiki/Special:FilePath/Ramadevarabetta.jpg",
+            "Shivamogga": "https://commons.wikimedia.org/wiki/Special:FilePath/Rameshwara_Temple_in_Keladi.jpg",
+            "Tumakuru": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoganarasimha_Temple_at_Devarayana_Durga_in_Tumkur_district.jpg",
+            "Udupi": "https://commons.wikimedia.org/wiki/Special:FilePath/Udupi_Krishna_Temple.jpg",
+            "Uttara Kannada": "https://commons.wikimedia.org/wiki/Special:FilePath/Mirjan_Fort,_Uttara_Kannada,_Karnataka.JPG",
+            "Vijayapura": "https://commons.wikimedia.org/wiki/Special:FilePath/WV_banner_Bijapur_district_Gol_Gumbaz.jpg",
+            "Vijayanagara": "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg",
+            "Yadgir": "https://commons.wikimedia.org/wiki/Special:FilePath/Yadgir_Fort.png"
+        };
 
-        const cards = document.querySelectorAll(".place-card");
+        const FALLBACK_IMAGE =
+            "data:image/svg+xml;utf8," +
+            encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+                    <rect width="400" height="240" fill="#e6dcc8"/>
+                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#5c4b32" font-family="sans-serif" font-size="16">
+                        Karnataka Heritage
+                    </text>
+                </svg>`
+            );
 
-        const noResults = document.getElementById("noResults");
+        function handleImageError(imgEl) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = "true";
+            imgEl.src = FALLBACK_IMAGE;
+        }
 
+        const districtGrid = document.getElementById("districtGrid");
+        const districtSearch = document.getElementById("districtSearch");
+        const noResults = document.getElementById("districtNoResults");
+        const toggleBtn = document.getElementById("toggleDistrictsBtn");
 
-        searchInput.addEventListener("input", function () {
+        let selectedRegion = "all";
+        let showAllDistricts = false;
+        const INITIAL_LIMIT = 8;
 
-            const searchValue = searchInput.value.toLowerCase();
+        function displayDistricts() {
+            districtGrid.innerHTML = "";
 
-            let visibleCount = 0;
+            const searchValue = districtSearch.value.toLowerCase().trim();
+            const isFiltering = Boolean(searchValue) || selectedRegion !== "all";
 
-            cards.forEach(function (card) {
+            const filteredDistricts = districts.filter(function (district) {
+                const matchesSearch =
+                    district.name.toLowerCase().includes(searchValue) ||
+                    district.heritage.toLowerCase().includes(searchValue) ||
+                    district.region.toLowerCase().includes(searchValue);
 
-                const cardText = card.innerText.toLowerCase();
+                const matchesRegion =
+                    selectedRegion === "all" ||
+                    district.region === selectedRegion;
 
-                if (cardText.includes(searchValue)) {
-
-                    card.style.display = "block";
-
-                    visibleCount++;
-
-                } else {
-
-                    card.style.display = "none";
-
-                }
-
+                return matchesSearch && matchesRegion;
             });
 
+            const visibleDistricts =
+                isFiltering || showAllDistricts
+                    ? filteredDistricts
+                    : filteredDistricts.slice(0, INITIAL_LIMIT);
 
-            if (visibleCount === 0) {
+            visibleDistricts.forEach(function (district) {
+                const card = document.createElement("div");
+                card.className = "district-card";
 
-                noResults.style.display = "block";
+                const imageUrl = districtImages[district.name] || FALLBACK_IMAGE;
 
+                card.innerHTML = `
+                    <div class="district-image-box">
+                        <img
+                            src="${imageUrl}"
+                            alt="${district.name} heritage"
+                            class="district-image"
+                            loading="lazy"
+                            onerror="handleImageError(this)"
+                        >
+                    </div>
+
+                    <div class="district-info">
+                        <span class="district-number">
+                            DISTRICT ${districts.indexOf(district) + 1}
+                        </span>
+
+                        <h3>${district.name}</h3>
+
+                        <span class="district-region">
+                            ${district.region}
+                        </span>
+
+                        <p>
+                            <strong>Heritage Highlights:</strong><br>
+                            ${district.heritage}
+                        </p>
+                    </div>
+                `;
+
+                districtGrid.appendChild(card);
+            });
+
+            if (!isFiltering && filteredDistricts.length > INITIAL_LIMIT) {
+                toggleBtn.style.display = "inline-block";
+                toggleBtn.textContent = showAllDistricts
+                    ? "SHOW FEWER DISTRICTS ↑"
+                    : `SHOW ALL ${filteredDistricts.length} DISTRICTS →`;
             } else {
-
-                noResults.style.display = "none";
-
+                toggleBtn.style.display = "none";
             }
 
+            noResults.style.display =
+                filteredDistricts.length === 0 ? "block" : "none";
+        }
+
+        toggleBtn.addEventListener("click", function () {
+            showAllDistricts = !showAllDistricts;
+            displayDistricts();
         });
 
+        districtSearch.addEventListener("input", displayDistricts);
+
+        document.querySelectorAll(".region-btn").forEach(function (button) {
+            button.addEventListener("click", function () {
+                document.querySelectorAll(".region-btn").forEach(function (btn) {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+                selectedRegion = button.dataset.region;
+                displayDistricts();
+            });
+        });
+
+        displayDistricts();
     </script>
 
 </body>
-
 </html>

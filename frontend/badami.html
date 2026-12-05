@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,18 +7,22 @@
 
     <title>Explore Badami | Digital Heritage Karnataka</title>
 
-    <style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
+    <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, sans-serif;
             background: #f5f1e8;
             color: #302b24;
+            line-height: 1.7;
         }
 
         header {
@@ -28,6 +31,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         header h2 {
@@ -35,54 +43,352 @@
             letter-spacing: 3px;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .passport-badge {
+            background: rgba(216, 173, 99, 0.16);
+            border: 1px solid #d8ad63;
+            color: #f3d69c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
         header a {
             color: white;
             text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #d8ad63;
         }
 
         .hero {
-            min-height: 65vh;
-
+            min-height: 70vh;
             background:
-                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)),
-                url("https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg?width=1920");
-
+                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.70)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg");
             background-size: cover;
             background-position: center;
-
             display: flex;
             align-items: center;
             padding: 60px 10%;
             color: white;
         }
 
+        .hero-content {
+            max-width: 750px;
+        }
+
         .hero h1 {
-            font-size: 65px;
+            font-size: 70px;
             margin-bottom: 15px;
+            letter-spacing: 5px;
         }
 
         .hero p {
-            font-size: 18px;
-            line-height: 1.7;
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .hero-label {
+            color: #e3bd7b;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #b18a4e;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #76552b;
+            transform: translateY(-3px);
+        }
+
+        .hero-btn.secondary {
+            background: transparent;
+            border: 1px solid #e3bd7b;
+            color: #f5e5c5;
+        }
+
+        #audioGuidePanel {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #ffffff;
+            color: #302b24;
+            border-left: 4px solid #d8ad63;
+            border-radius: 6px;
+            max-width: 650px;
+        }
+
+        #audioGuidePanel p {
+            margin: 8px 0 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
         }
 
         .content {
-            max-width: 1000px;
+            max-width: 1150px;
             margin: auto;
             padding: 65px 25px;
         }
 
-        .content h2 {
+        .section-block {
+            margin-bottom: 65px;
+        }
+
+        .section-title {
             color: #98713b;
             font-size: 30px;
             margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: #b18a4e;
+            margin-top: 8px;
         }
 
         .content p {
             font-size: 16px;
             line-height: 1.9;
             color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Virtual Tour */
+        .tour-box {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+            margin-top: 20px;
+        }
+
+        .tour-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .scene-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .scene-btn {
+            padding: 8px 14px;
+            border: 1px solid #b18a4e;
+            background: #f5f1e8;
+            color: #302b24;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .scene-btn.active {
+            background: #98713b;
+            color: white;
+        }
+
+        .tour-stage {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #1f2421;
+        }
+
+        #panorama {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fallback-tour {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .fallback-tour:active {
+            cursor: grabbing;
+        }
+
+        .fallback-tour img {
+            width: 130%;
+            height: 130%;
+            object-fit: cover;
+            transform: translate(-10%, -10%);
+            transition: transform 0.15s ease-out;
+            pointer-events: none;
+        }
+
+        .hotspot-pin {
+            position: absolute;
+            top: 42%;
+            left: 52%;
+            background: #d8ad63;
+            color: #171c19;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            z-index: 5;
+        }
+
+        .hotspot-popup {
+            display: none;
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(23, 28, 25, 0.92);
+            color: #ffffff;
+            padding: 14px 16px;
+            border-radius: 6px;
+            border-left: 4px solid #d8ad63;
+            font-size: 14px;
+            z-index: 6;
+        }
+
+        .tour-note {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .monument-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .monument-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+            transition: 0.35s;
+        }
+
+        .monument-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.16);
+        }
+
+        .monument-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background: #eee7d9;
+            transition: 0.4s;
+        }
+
+        .monument-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .monument-info {
+            padding: 23px;
+        }
+
+        .monument-info h3 {
+            color: #98713b;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .monument-info p {
+            margin-bottom: 0;
+        }
+
+        .timeline {
+            border-left: 3px solid #b18a4e;
+            padding-left: 25px;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
             margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            background: #98713b;
+            border-radius: 50%;
+            position: absolute;
+            left: -33px;
+            top: 5px;
+        }
+
+        .timeline-item h3 {
+            color: #98713b;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #eee7d9;
+            border-left: 5px solid #98713b;
+            padding: 25px;
+            border-radius: 5px;
+            margin: 25px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
         }
 
         .facts {
@@ -97,11 +403,22 @@
             padding: 25px;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-bottom: 3px solid #b18a4e;
+            transition: 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 9px 20px rgba(0,0,0,0.13);
         }
 
         .fact-card h3 {
             color: #98713b;
             margin-bottom: 12px;
+        }
+
+        .fact-card p {
+            margin-bottom: 0;
         }
 
         .back-btn {
@@ -112,6 +429,22 @@
             color: white;
             text-decoration: none;
             border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #76552b;
+            transform: translateY(-3px);
+        }
+
+        .source-links a {
+            color: #98713b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .source-links a:hover {
+            text-decoration: underline;
         }
 
         footer {
@@ -119,152 +452,724 @@
             color: white;
             text-align: center;
             padding: 30px;
+            line-height: 1.8;
         }
 
-        @media (max-width: 650px) {
+        footer h3 {
+            color: #d8ad63;
+            margin-bottom: 8px;
+        }
 
+        @media (max-width: 750px) {
             .hero h1 {
-                font-size: 42px;
+                font-size: 45px;
             }
 
-            .facts {
+            .facts,
+            .monument-grid {
                 grid-template-columns: 1fr;
             }
 
-        }
+            header {
+                padding: 20px 5%;
+            }
 
+            .hero {
+                padding: 50px 7%;
+            }
+
+            .tour-stage {
+                height: 300px;
+            }
+        }
     </style>
 
 </head>
 
 <body>
 
-    <!-- HEADER -->
-
     <header>
-
         <h2>HERITAGE</h2>
-
-        <a href="index.html">← BACK TO HOME</a>
-
+        <div class="header-actions">
+            <span class="passport-badge" id="passportBadge">Stamp: Badami ✓</span>
+            <a href="index.html">← BACK TO HOME</a>
+        </div>
     </header>
 
-
-    <!-- HERO SECTION -->
-
     <section class="hero">
-
-        <div>
-
+        <div class="hero-content">
+            <span class="hero-label">ANCIENT CHALUKYA HERITAGE</span>
             <h1>BADAMI</h1>
-
             <p>
-                Discover the ancient cave temples
-                and magnificent Chalukyan architecture.
+                Explore the magnificent rock-cut cave temples,
+                ancient sculptures and remarkable architecture
+                of the Early Chalukya dynasty.
             </p>
 
-        </div>
+            <div class="hero-buttons">
+                <a href="#virtual-tour" class="hero-btn">360° VIRTUAL TOUR</a>
+                <a href="#introduction" class="hero-btn secondary">EXPLORE HISTORY ↓</a>
+                <button type="button" class="hero-btn secondary" id="audioGuideBtn">🔊 AUDIO GUIDE</button>
+            </div>
 
+            <div id="audioGuidePanel">
+                <strong>Audio Guide (Badami):</strong>
+                <p id="audioGuideText"></p>
+            </div>
+        </div>
     </section>
 
+    <main class="content">
 
-    <!-- MAIN CONTENT -->
+        <!-- 360 VIRTUAL TOUR -->
+        <section class="section-block" id="virtual-tour">
+            <h2 class="section-title">Interactive 360° Virtual Tour</h2>
+            <p>
+                Drag to look around the heritage viewpoints and click the hotspot
+                markers to read short notes about Badami's rock-cut caves and temples.
+            </p>
 
-    <section class="content">
+            <div class="tour-box">
+                <div class="tour-controls">
+                    <div class="scene-tabs">
+                        <button type="button" class="scene-btn active" data-scene="caves">Cave Temples</button>
+                        <button type="button" class="scene-btn" data-scene="bhutanatha">Bhutanatha & Lake</button>
+                        <button type="button" class="scene-btn" data-scene="fort">Badami Fort</button>
+                    </div>
+                </div>
 
-        <h2>History of Badami</h2>
+                <div class="tour-stage">
+                    <div id="panorama"></div>
+                    <div class="fallback-tour" id="fallbackTour">
+                        <img id="fallbackImg" src="" alt="Badami view">
+                        <button type="button" class="hotspot-pin" id="hotspotPin">📍 Hotspot Note</button>
+                        <div class="hotspot-popup" id="hotspotPopup"></div>
+                    </div>
+                </div>
 
-        <p>
-            Badami is a famous historical town located in
-            Bagalkot district of Karnataka. It was formerly
-            known as Vatapi and served as the capital of the
-            Early Chalukya dynasty. Badami is famous for its
-            ancient cave temples, beautiful sculptures and
-            historical monuments.
-        </p>
-
-
-        <h2>Architecture and Monuments</h2>
-
-        <p>
-            Badami is well known for its rock-cut cave temples
-            carved into red sandstone hills. These caves contain
-            beautiful sculptures, pillars and ancient carvings.
-            The temples represent Hindu, Jain and Buddhist
-            architectural influences.
-        </p>
-
-
-        <h2>Agastya Lake</h2>
-
-        <p>
-            Agastya Lake is one of the important attractions
-            of Badami. It is surrounded by beautiful sandstone
-            hills and historical monuments. The lake adds
-            natural beauty to this heritage destination.
-        </p>
-
-
-        <h2>Important Information</h2>
-
-        <div class="facts">
-
-            <div class="fact-card">
-
-                <h3>Location</h3>
-
-                <p>
-                    Bagalkot district,
-                    Karnataka, India.
+                <p class="tour-note" id="tourSceneCaption">
+                    Viewing: Cave Temples — Drag to pan and click markers for details.
                 </p>
+            </div>
+        </section>
+
+        <section class="section-block" id="introduction">
+
+            <h2 class="section-title">Introduction to Badami</h2>
+
+            <p>
+                Badami is a historic town located in Bagalkot district
+                of Karnataka, India. It was formerly known as Vatapi
+                and served as the capital of the Early Chalukya dynasty.
+            </p>
+
+            <p>
+                Badami is famous for its beautiful rock-cut cave temples,
+                ancient sandstone structures, stone sculptures and
+                historical monuments. The town is surrounded by
+                red sandstone hills that create a unique landscape.
+            </p>
+
+            <p>
+                The monuments of Badami provide valuable information
+                about the art, religion, culture and architectural
+                achievements of ancient Karnataka.
+            </p>
+
+        </section>
+
+        <section class="section-block">
+
+            <h2 class="section-title">History of Badami</h2>
+
+            <p>
+                Badami became an important political centre during
+                the rule of the Early Chalukya dynasty. The Chalukyas
+                established their power in the Deccan region during
+                the 6th century CE.
+            </p>
+
+            <p>
+                Pulakeshin I is associated with the establishment
+                of the Chalukya capital at Vatapi around 543 CE.
+                His successors expanded the kingdom and developed
+                important temples and monuments.
+            </p>
+
+            <p>
+                Pulakeshin II was one of the most powerful rulers
+                of the dynasty. During his reign, the Chalukya
+                kingdom became a major political power in South India.
+            </p>
+
+            <p>
+                Badami became an important centre of temple building,
+                sculpture and religious activities. Its monuments
+                reflect the artistic skills of the Chalukya period.
+            </p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>Historical importance:</strong>
+                    Badami was the capital of the Early Chalukya dynasty
+                    and is one of the important centres of ancient
+                    Indian rock-cut architecture.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="section-block">
+
+            <h2 class="section-title">Historical Timeline</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>543 CE – Chalukya Capital</h3>
+                    <p>
+                        Pulakeshin I established Vatapi
+                        (present-day Badami) as the Chalukya capital.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>6th Century – Cave Temple Development</h3>
+                    <p>
+                        Rock-cut cave temples and important
+                        architectural structures were developed.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>610–642 CE – Pulakeshin II</h3>
+                    <p>
+                        The Chalukya kingdom expanded and became
+                        an influential power in the Deccan region.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>7th–8th Century – Temple Architecture</h3>
+                    <p>
+                        Several structural temples and artistic
+                        monuments developed around Badami.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Today – Heritage Importance</h3>
+                    <p>
+                        Badami remains an important historical
+                        and archaeological destination in Karnataka.
+                    </p>
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="fact-card">
+        <section class="section-block">
 
-                <h3>Famous For</h3>
+            <h2 class="section-title">Famous Monuments of Badami</h2>
 
-                <p>
-                    Rock-cut cave temples,
-                    sculptures and sandstone architecture.
-                </p>
+            <p>
+                Badami contains several important historical
+                monuments. Its cave temples, structural temples
+                and sculptures represent the creativity and
+                engineering knowledge of the Chalukya period.
+            </p>
+
+            <div class="monument-grid">
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg"
+                        alt="Badami Cave Temples"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_temple_complex_in_Badami_with_Agastya_Lake.jpg';">
+
+                    <div class="monument-info">
+                        <h3>1. Badami Cave Temples</h3>
+                        <p>
+                            The Badami Cave Temples are the most
+                            famous attractions of the town. These
+                            caves were carved into red sandstone
+                            hills and contain beautiful pillars,
+                            sculptures and detailed carvings.
+                            There are four principal caves,
+                            representing Hindu and Jain traditions.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_temple_complex_in_Badami_with_Agastya_Lake.jpg"
+                        alt="Bhutanatha Temple"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg';">
+
+                    <div class="monument-info">
+                        <h3>2. Bhutanatha Temple</h3>
+                        <p>
+                            The Bhutanatha Temple group is located
+                            beside Agastya Lake. The temples are
+                            dedicated to Bhutanatha and are known
+                            for their sandstone architecture and
+                            peaceful surroundings.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Agastya_Lake_with_Badami_Temples.jpg"
+                        alt="Agastya Lake"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_temple_complex_in_Badami_with_Agastya_Lake.jpg';">
+
+                    <div class="monument-info">
+                        <h3>3. Agastya Lake</h3>
+                        <p>
+                            Agastya Lake is a historic water body
+                            surrounded by sandstone hills and
+                            ancient monuments. It provides beautiful
+                            views of the Badami cave temples and
+                            Bhutanatha Temple complex.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Malegitti_Temple_Badami.jpg"
+                        alt="Malegitti Shivalaya Temple"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg';">
+
+                    <div class="monument-info">
+                        <h3>4. Malegitti Shivalaya</h3>
+                        <p>
+                            Malegitti Shivalaya is an ancient
+                            sandstone temple located on a rocky
+                            hill. It is an important example
+                            of early Chalukya structural
+                            temple architecture.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Northern_fort,_temple_and_lake_in_Badami.JPG"
+                        alt="Badami Fort"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_temple_complex_in_Badami_with_Agastya_Lake.jpg';">
+
+                    <div class="monument-info">
+                        <h3>5. Badami Fort</h3>
+                        <p>
+                            Badami Fort is situated on the
+                            surrounding sandstone hills.
+                            The fort area contains historic
+                            structures, gateways and viewpoints
+                            overlooking the town and lake.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="monument-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Rock_cut_cave4.jpg"
+                        alt="Jain Cave Temple"
+                        onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg';">
+
+                    <div class="monument-info">
+                        <h3>6. Jain Cave Temple</h3>
+                        <p>
+                            The fourth cave at Badami is associated
+                            with Jainism. It contains detailed
+                            carvings and sculptures of Jain
+                            Tirthankaras, showing the religious
+                            diversity of the region.
+                        </p>
+                    </div>
+
+                </div>
 
             </div>
 
+        </section>
 
-            <div class="fact-card">
+        <section class="section-block">
 
-                <h3>Historical Period</h3>
+            <h2 class="section-title">Architecture of Badami</h2>
 
-                <p>
-                    Famous as the capital of the
-                    Early Chalukya dynasty.
-                </p>
+            <p>
+                Badami is one of the finest examples of early
+                Chalukya architecture. The monuments are mainly
+                carved from the natural red sandstone found
+                in the surrounding hills.
+            </p>
+
+            <p>
+                The cave temples contain pillars, decorative
+                ceilings, sculptures and beautifully carved
+                entrance areas. The sculptures represent
+                Hindu deities, Jain figures and mythological
+                stories.
+            </p>
+
+            <p>
+                The Chalukya builders also developed structural
+                temples using stone blocks. These buildings
+                demonstrate their knowledge of construction,
+                design and artistic decoration.
+            </p>
+
+        </section>
+
+        <section class="section-block">
+
+            <h2 class="section-title">Religion and Culture</h2>
+
+            <p>
+                Badami reflects the religious diversity of
+                ancient Karnataka. Its monuments are associated
+                with Hinduism and Jainism.
+            </p>
+
+            <p>
+                The cave temples contain sculptures connected
+                with Lord Shiva, Lord Vishnu and Jain Tirthankaras.
+                These artworks provide information about the
+                religious beliefs and traditions of the period.
+            </p>
+
+            <p>
+                Sculpture, temple construction and artistic
+                expression played an important role in the
+                cultural development of the Chalukya kingdom.
+            </p>
+
+        </section>
+
+        <section class="section-block">
+
+            <h2 class="section-title">Heritage Conservation</h2>
+
+            <p>
+                Badami is an important part of Karnataka's
+                historical heritage. Its caves, temples,
+                sculptures and ancient structures must be
+                protected for future generations.
+            </p>
+
+            <p>
+                Visitors should avoid writing on monuments,
+                damaging sculptures, throwing waste and
+                disturbing protected historical areas.
+            </p>
+
+            <p>
+                Responsible tourism and heritage conservation
+                help preserve the historical identity of Badami.
+            </p>
+
+        </section>
+
+        <section class="section-block">
+
+            <h2 class="section-title">Important Information About Badami</h2>
+
+            <div class="facts">
+
+                <div class="fact-card">
+                    <h3>Location</h3>
+                    <p>Bagalkot district, Karnataka, India.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Ancient Name</h3>
+                    <p>Vatapi.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Historic Dynasty</h3>
+                    <p>Early Chalukya dynasty.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Capital</h3>
+                    <p>Capital of the Early Chalukyas.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Famous For</h3>
+                    <p>Rock-cut cave temples and sandstone architecture.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Major Attraction</h3>
+                    <p>Badami caves, Agastya Lake and Bhutanatha Temple.</p>
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
+        <section class="section-block source-links">
+
+            <h2 class="section-title">References and Further Reading</h2>
+
+            <p>
+                The historical information on this page is based
+                on information from heritage and historical sources.
+            </p>
+
+            <p>
+                <a href="https://asi.nic.in/"
+                   target="_blank" rel="noopener">
+                    Archaeological Survey of India
+                </a>
+            </p>
+
+            <p>
+                <a href="https://www.karnatakatourism.org/"
+                   target="_blank" rel="noopener">
+                    Karnataka Tourism
+                </a>
+            </p>
+
+            <p>
+                <a href="https://commons.wikimedia.org/wiki/Category:Group_of_monuments_at_Badami"
+                   target="_blank" rel="noopener">
+                    Wikimedia Commons – Badami Monuments Photos
+                </a>
+            </p>
+
+        </section>
 
         <a href="index.html#explore" class="back-btn">
             ← Back to Explore Heritage
         </a>
 
-    </section>
-
-
-    <!-- FOOTER -->
+    </main>
 
     <footer>
-
         <h3>Digital Heritage Karnataka</h3>
-
         <p>Discover. Preserve. Experience.</p>
-
+        <p>Preserving Karnataka's glorious history for future generations.</p>
+        <p>© 2026 Digital Heritage Karnataka. All Rights Reserved.</p>
     </footer>
 
-</body>
+    <script>
+        (function recordStamp() {
+            const key = "heritageStamps";
+            const stamps = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!stamps.includes("badami")) {
+                stamps.push("badami");
+                localStorage.setItem(key, JSON.stringify(stamps));
+            }
+            const badge = document.getElementById("passportBadge");
+            if (badge) {
+                badge.textContent = `Stamps Collected: ${stamps.length}`;
+            }
+        })();
 
+        const audioBtn = document.getElementById("audioGuideBtn");
+        const audioPanel = document.getElementById("audioGuidePanel");
+        const audioTextEl = document.getElementById("audioGuideText");
+        let isSpeaking = false;
+
+        const badamiAudioScript =
+            "Badami, formerly known as Vatapi, is located in Bagalkot district of Karnataka. " +
+            "Founded as the capital of the Early Chalukya dynasty in 543 CE, it is famous for its " +
+            "four rock-cut sandstone cave temples, Agastya Lake, Bhutanatha Temple complex, and Badami Fort.";
+
+        function stopAudioGuide() {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            if (audioBtn) audioBtn.textContent = "🔊 AUDIO GUIDE";
+        }
+
+        if (audioBtn) {
+            audioBtn.addEventListener("click", function () {
+                if (audioPanel && audioTextEl) {
+                    audioPanel.style.display = "block";
+                    audioTextEl.textContent = badamiAudioScript;
+                }
+
+                if (!("speechSynthesis" in window)) {
+                    return;
+                }
+
+                if (isSpeaking) {
+                    stopAudioGuide();
+                    return;
+                }
+
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(badamiAudioScript);
+                const voices = window.speechSynthesis.getVoices();
+                const indianVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("en-in"));
+                const englishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+                if (indianVoice) {
+                    utterance.voice = indianVoice;
+                    utterance.lang = indianVoice.lang;
+                } else if (englishVoice) {
+                    utterance.voice = englishVoice;
+                    utterance.lang = englishVoice.lang;
+                } else {
+                    utterance.lang = "en-US";
+                }
+
+                utterance.onend = stopAudioGuide;
+                utterance.onerror = stopAudioGuide;
+
+                isSpeaking = true;
+                audioBtn.textContent = "⏹ STOP AUDIO";
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+
+        const scenes = {
+            caves: {
+                title: "Badami Cave Temples",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Badami_cave.jpg",
+                hotspotText: "Sandstone Cliffs: Four 6th-century rock-cut caves carved into red sandstone hills."
+            },
+            bhutanatha: {
+                title: "Bhutanatha Temple & Agastya Lake",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Bhutanatha_temple_complex_in_Badami_with_Agastya_Lake.jpg",
+                hotspotText: "Bhutanatha Group: Early Chalukya sandstone temples overlooking Agastya Lake."
+            },
+            fort: {
+                title: "Badami Fort",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Northern_fort,_temple_and_lake_in_Badami.JPG",
+                hotspotText: "Badami Fort: Hilltop fortifications and granaries built by the Chalukyas."
+            }
+        };
+
+        const panoramaEl = document.getElementById("panorama");
+        const fallbackEl = document.getElementById("fallbackTour");
+        const fallbackImg = document.getElementById("fallbackImg");
+        const hotspotPin = document.getElementById("hotspotPin");
+        const hotspotPopup = document.getElementById("hotspotPopup");
+        const captionEl = document.getElementById("tourSceneCaption");
+
+        let viewer = null;
+        let currentHotspotText = scenes.caves.hotspotText;
+
+        function showFallbackTour(scene) {
+            if (panoramaEl) panoramaEl.style.display = "none";
+            if (fallbackEl) fallbackEl.style.display = "block";
+            if (fallbackImg) fallbackImg.src = scene.image;
+            if (hotspotPopup) {
+                hotspotPopup.style.display = "none";
+                hotspotPopup.textContent = scene.hotspotText;
+            }
+            currentHotspotText = scene.hotspotText;
+        }
+
+        function loadScene(sceneKey) {
+            const scene = scenes[sceneKey];
+            if (!scene) return;
+
+            if (captionEl) {
+                captionEl.textContent = `Viewing: ${scene.title} — Drag to pan and click markers for details.`;
+            }
+
+            if (typeof pannellum === "undefined" || !panoramaEl) {
+                showFallbackTour(scene);
+                return;
+            }
+
+            panoramaEl.style.display = "block";
+            if (fallbackEl) fallbackEl.style.display = "none";
+
+            if (viewer && typeof viewer.destroy === "function") {
+                try { viewer.destroy(); } catch (e) {}
+            }
+
+            try {
+                viewer = pannellum.viewer("panorama", {
+                    type: "equirectangular",
+                    panorama: scene.image,
+                    autoLoad: true,
+                    hotSpots: [
+                        { pitch: 2, yaw: 0, type: "info", text: scene.hotspotText }
+                    ]
+                });
+
+                viewer.on("error", function () {
+                    showFallbackTour(scene);
+                });
+            } catch (err) {
+                showFallbackTour(scene);
+            }
+        }
+
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let offsetX = -10;
+        let offsetY = -10;
+
+        if (fallbackEl && fallbackImg) {
+            fallbackEl.addEventListener("mousedown", function (e) {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+            });
+
+            window.addEventListener("mousemove", function (e) {
+                if (!isDragging) return;
+                const dx = (e.clientX - startX) * 0.05;
+                const dy = (e.clientY - startY) * 0.05;
+                startX = e.clientX;
+                startY = e.clientY;
+                offsetX = Math.max(-22, Math.min(0, offsetX + dx));
+                offsetY = Math.max(-22, Math.min(0, offsetY + dy));
+                fallbackImg.style.transform = `translate(${offsetX}%, ${offsetY}%)`;
+            });
+
+            window.addEventListener("mouseup", function () {
+                isDragging = false;
+            });
+        }
+
+        if (hotspotPin && hotspotPopup) {
+            hotspotPin.addEventListener("click", function (e) {
+                e.stopPropagation();
+                hotspotPopup.textContent = currentHotspotText;
+                hotspotPopup.style.display =
+                    hotspotPopup.style.display === "block" ? "none" : "block";
+            });
+        }
+
+        document.querySelectorAll(".scene-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".scene-btn").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+                btn.classList.add("active");
+                loadScene(btn.dataset.scene);
+            });
+        });
+
+        loadScene("caves");
+    </script>
+
+</body>
 </html>
-```
