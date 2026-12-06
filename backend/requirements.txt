@@ -1,2 +1,5 @@
 Flask
 flask-cors
+mysql-connector-python
+python-dotenv
+Flask-JWT-Extended
