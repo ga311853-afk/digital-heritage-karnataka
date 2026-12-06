@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Hampi | Digital Heritage Karnataka</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #302b24;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #242b27;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            color: #d8ad63;
+            letter-spacing: 3px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .passport-badge {
+            background: rgba(216, 173, 99, 0.16);
+            border: 1px solid #d8ad63;
+            color: #f3d69c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #d8ad63;
+        }
+
+        .hero {
+            min-height: 70vh;
+            background:
+                linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.75)),
+                url("https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 60px 10%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            margin-bottom: 15px;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .hero-label {
+            color: #e3bd7b;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #b18a4e;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #76552b;
+            transform: translateY(-3px);
+        }
+
+        .hero-btn.secondary {
+            background: transparent;
+            border: 1px solid #e3bd7b;
+            color: #f5e5c5;
+        }
+
+        #audioGuidePanel {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #ffffff;
+            color: #302b24;
+            border-left: 4px solid #d8ad63;
+            border-radius: 6px;
+            max-width: 650px;
+        }
+
+        #audioGuidePanel p {
+            margin: 8px 0 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .content {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        .section-block {
+            margin-bottom: 65px;
+        }
+
+        .section-title {
+            color: #98713b;
+            font-size: 30px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 3px;
+            background: #b18a4e;
+            margin-top: 8px;
+        }
+
+        .content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .tour-box {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+            margin-top: 20px;
+        }
+
+        .tour-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .scene-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .scene-btn {
+            padding: 8px 14px;
+            border: 1px solid #b18a4e;
+            background: #f5f1e8;
+            color: #302b24;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .scene-btn.active {
+            background: #98713b;
+            color: white;
+        }
+
+        .tour-stage {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #1f2421;
+        }
+
+        #panorama {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fallback-tour {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .fallback-tour:active {
+            cursor: grabbing;
+        }
+
+        .fallback-tour img {
+            width: 130%;
+            height: 130%;
+            object-fit: cover;
+            transform: translate(-10%, -10%);
+            transition: transform 0.15s ease-out;
+            pointer-events: none;
+        }
+
+        .hotspot-pin {
+            position: absolute;
+            top: 42%;
+            left: 52%;
+            background: #d8ad63;
+            color: #171c19;
+            border: 2px solid #ffffff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            z-index: 5;
+        }
+
+        .hotspot-popup {
+            display: none;
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(23, 28, 25, 0.92);
+            color: #ffffff;
+            padding: 14px 16px;
+            border-radius: 6px;
+            border-left: 4px solid #d8ad63;
+            font-size: 14px;
+            z-index: 6;
+        }
+
+        .tour-note {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fact-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-bottom: 3px solid #b18a4e;
+            transition: 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 9px 20px rgba(0,0,0,0.13);
+        }
+
+        .fact-card h3 {
+            color: #98713b;
+            margin-bottom: 12px;
+        }
+
+        .fact-card p {
+            margin-bottom: 0;
+        }
+
+        .monument-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .monument-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+            transition: 0.35s;
+        }
+
+        .monument-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.16);
+        }
+
+        .monument-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            background: #eee7d9;
+            transition: 0.4s;
+        }
+
+        .monument-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .image-container {
+            overflow: hidden;
+            background: #eee7d9;
+        }
+
+        .monument-info {
+            padding: 23px;
+        }
+
+        .monument-info h3 {
+            color: #98713b;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .monument-info p {
+            margin-bottom: 0;
+        }
+
+        .timeline {
+            border-left: 3px solid #b18a4e;
+            padding-left: 25px;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 13px;
+            height: 13px;
+            background: #98713b;
+            border-radius: 50%;
+            position: absolute;
+            left: -33px;
+            top: 5px;
+        }
+
+        .timeline-item h3 {
+            color: #98713b;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #eee7d9;
+            border-left: 5px solid #98713b;
+            padding: 25px;
+            border-radius: 5px;
+            margin: 25px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 24px;
+            background: #98713b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #76552b;
+            transform: translateY(-3px);
+        }
+
+        .source-links a {
+            color: #98713b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .source-links a:hover {
+            text-decoration: underline;
+        }
+
+        .quote-section {
+            background: #242b27;
+            color: white;
+            text-align: center;
+            padding: 50px 25px;
+        }
+
+        .quote-section h2 {
+            color: #d8ad63;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .quote-section p {
+            max-width: 750px;
+            margin: auto;
+            color: #eee;
+            line-height: 1.9;
+        }
+
+        footer {
+            background: #171c19;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 1.8;
+        }
+
+        footer h3 {
+            color: #d8ad63;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 750px) {
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .facts,
+            .monument-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+
+            .hero {
+                padding: 50px 7%;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .monument-card img {
+                height: 230px;
+            }
+
+            .tour-stage {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            header h2 {
+                font-size: 18px;
+            }
+
+            header a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>HERITAGE</h2>
+        <div class="header-actions">
+            <span class="passport-badge" id="passportBadge">Stamp: Hampi ✓</span>
+            <a href="index.html">← BACK TO HOME</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">A UNESCO WORLD HERITAGE SITE</span>
+
+            <h1>HAMPI</h1>
+
+            <p>
+                Discover the magnificent remains of the Vijayanagara Empire,
+                where grand temples, ancient markets and extraordinary
+                stone monuments tell the story of a glorious civilization.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#virtual-tour" class="hero-btn">360° VIRTUAL TOUR</a>
+                <a href="#introduction" class="hero-btn secondary">EXPLORE HISTORY ↓</a>
+                <button type="button" class="hero-btn secondary" id="audioGuideBtn">🔊 AUDIO GUIDE</button>
+            </div>
+
+            <div id="audioGuidePanel">
+                <strong>Audio Guide (Hampi):</strong>
+                <p id="audioGuideText"></p>
+            </div>
+        </div>
+    </section>
+
+    <main class="content">
+
+        <section class="section-block" id="virtual-tour">
+            <h2 class="section-title">Interactive 360° Virtual Tour</h2>
+            <p>
+                Drag to look around the heritage viewpoints and click the hotspot
+                markers to read short notes about Hampi's architecture and history.
+            </p>
+
+            <div class="tour-box">
+                <div class="tour-controls">
+                    <div class="scene-tabs">
+                        <button type="button" class="scene-btn active" data-scene="virupaksha">Virupaksha Temple</button>
+                        <button type="button" class="scene-btn" data-scene="chariot">Stone Chariot</button>
+                        <button type="button" class="scene-btn" data-scene="lotus">Lotus Mahal</button>
+                    </div>
+                </div>
+
+                <div class="tour-stage">
+                    <div id="panorama"></div>
+
+                    <div class="fallback-tour" id="fallbackTour">
+                        <img id="fallbackImg" src="" alt="Hampi view">
+
+                        <button type="button" class="hotspot-pin" id="hotspotPin">
+                            📍 Hotspot Note
+                        </button>
+
+                        <div class="hotspot-popup" id="hotspotPopup"></div>
+                    </div>
+                </div>
+
+                <p class="tour-note" id="tourSceneCaption">
+                    Viewing: Virupaksha Temple — Drag to pan and click markers for details.
+                </p>
+            </div>
+        </section>
+
+        <section class="section-block" id="introduction">
+            <h2 class="section-title">Introduction to Hampi</h2>
+
+            <p>
+                Hampi is one of the most remarkable historical destinations
+                in Karnataka, India. Located on the banks of the Tungabhadra
+                River, it is famous for its ancient temples, royal structures,
+                stone monuments and impressive natural landscape.
+            </p>
+
+            <p>
+                Hampi was once the capital of the powerful Vijayanagara
+                Empire. The remains of this historic city provide valuable
+                information about the political, social, economic and
+                cultural life of medieval South India.
+            </p>
+
+            <p>
+                The landscape of Hampi is unique, with enormous granite
+                boulders, rocky hills, open plains and the Tungabhadra River.
+                These natural features formed an important part of the
+                city's settlement and defence system.
+            </p>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">History of Hampi</h2>
+
+            <p>
+                The Vijayanagara Empire was established in 1336 CE by
+                Harihara I and Bukka Raya I. Hampi developed as the
+                empire's capital and became an important centre of
+                administration, religion, trade and culture.
+            </p>
+
+            <p>
+                Several rulers contributed to the growth of the city.
+                Among them, Krishnadevaraya, who ruled from 1509 to 1530 CE,
+                is remembered as one of the greatest rulers of the
+                Vijayanagara Empire.
+            </p>
+
+            <p>
+                During his reign, the empire experienced significant
+                development in architecture, literature, art, temple
+                construction and trade. Hampi attracted merchants,
+                travellers and visitors from different parts of the world.
+            </p>
+
+            <p>
+                In 1565 CE, the Battle of Talikota brought a major turning
+                point in the history of the Vijayanagara Empire. Following
+                the battle, Hampi suffered extensive destruction and
+                gradually lost its position as the imperial capital.
+            </p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>Historical importance:</strong>
+                    Hampi preserves the remains of one of the most
+                    influential medieval cities in South Indian history.
+                </p>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Historical Timeline</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <h3>1336 CE – Establishment of the Empire</h3>
+                    <p>
+                        Harihara I and Bukka Raya I established
+                        the Vijayanagara Empire.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>14th Century – Growth of Hampi</h3>
+                    <p>
+                        Hampi developed into an important political,
+                        religious and commercial centre.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>1509–1530 CE – Krishnadevaraya's Reign</h3>
+                    <p>
+                        The empire experienced remarkable progress
+                        in architecture, literature and culture.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>1565 CE – Battle of Talikota</h3>
+                    <p>
+                        The battle resulted in extensive destruction
+                        of the Vijayanagara capital.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>1986 – UNESCO Recognition</h3>
+                    <p>
+                        The Group of Monuments at Hampi was inscribed
+                        on the UNESCO World Heritage List.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Famous Monuments of Hampi</h2>
+
+            <p>
+                Hampi contains numerous temples, royal buildings,
+                gateways, water structures and public spaces.
+                Each monument represents the artistic and engineering
+                skills of the Vijayanagara period.
+            </p>
+
+            <div class="monument-grid">
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg"
+                            alt="Virupaksha Temple"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>1. Virupaksha Temple</h3>
+                        <p>
+                            Virupaksha Temple is one of the most important
+                            religious monuments in Hampi. Dedicated to
+                            Lord Shiva, it remains an active place of
+                            worship. Its tall entrance tower, decorated
+                            pillars and temple complex represent the
+                            architectural traditions of the region.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg"
+                            alt="Stone Chariot at Vittala Temple"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_Stables_in_Hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>2. Vijaya Vittala Temple</h3>
+                        <p>
+                            The Vijaya Vittala Temple is famous for its
+                            detailed stone carvings, impressive pillars
+                            and grand temple complex. It is considered
+                            one of the finest examples of Vijayanagara
+                            temple architecture.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Lakshmi_Narasimha_1.jpg"
+                            alt="Lakshmi Narasimha statue"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>3. Lakshmi Narasimha Statue</h3>
+                        <p>
+                            This impressive monolithic sculpture
+                            represents Narasimha, an incarnation of
+                            Lord Vishnu. The large stone statue is
+                            one of the most recognisable monuments
+                            in the Hampi region.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg"
+                            alt="Lotus Mahal"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_Stables_in_Hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>4. Lotus Mahal</h3>
+                        <p>
+                            Lotus Mahal is known for its elegant design
+                            and lotus-like architectural appearance.
+                            Its arches, domes and decorative features
+                            display a combination of architectural
+                            influences.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Elephant_Stables_in_Hampi.jpg"
+                            alt="Elephant Stables"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Mahanavami_Dibba_at_hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>5. Elephant Stables</h3>
+                        <p>
+                            The Elephant Stables are a large historic
+                            structure with a series of chambers and
+                            domed roofs. They are associated with
+                            the royal elephant establishment of
+                            the Vijayanagara period.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="monument-card">
+                    <div class="image-container">
+                        <img
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Mahanavami_Dibba_at_hampi.jpg"
+                            alt="Mahanavami Dibba"
+                            onerror="this.onerror=null;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg';">
+                    </div>
+
+                    <div class="monument-info">
+                        <h3>6. Mahanavami Dibba</h3>
+                        <p>
+                            Mahanavami Dibba is a large decorated
+                            ceremonial platform in the royal centre.
+                            It is associated with royal celebrations,
+                            public ceremonies and important events
+                            of the Vijayanagara rulers.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Architecture of Hampi</h2>
+
+            <p>
+                Hampi is an outstanding example of Vijayanagara
+                architecture. Its monuments mainly use locally
+                available granite, along with brick and lime mortar
+                in different structures.
+            </p>
+
+            <p>
+                The temples are known for their large entrance towers,
+                decorated pillars, mandapas, sculptures and spacious
+                courtyards. Many structures contain carvings showing
+                religious stories, animals, musicians and scenes
+                from everyday life.
+            </p>
+
+            <p>
+                The city also contains royal buildings, audience halls,
+                gateways, defensive walls and water systems. These
+                structures demonstrate the planning and engineering
+                knowledge of the people of the Vijayanagara period.
+            </p>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Culture, Trade and Daily Life</h2>
+
+            <p>
+                Hampi was an important centre of trade and commerce.
+                Historical accounts describe merchants and travellers
+                visiting the city from different regions.
+            </p>
+
+            <p>
+                Markets around major temples were important commercial
+                spaces. Precious stones, textiles, spices, food items
+                and other goods were part of the city's trading activity.
+            </p>
+
+            <p>
+                Religion, festivals, music, dance, literature and
+                traditional crafts played an important role in
+                the cultural life of the Vijayanagara Empire.
+                The monuments and sculptures of Hampi preserve
+                evidence of these traditions.
+            </p>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">UNESCO World Heritage Recognition</h2>
+
+            <p>
+                The Group of Monuments at Hampi was added to the
+                UNESCO World Heritage List in 1986.
+            </p>
+
+            <p>
+                This recognition highlights the outstanding
+                historical, architectural and cultural importance
+                of the site. Hampi is valued for its remarkable
+                temples, royal structures, urban planning and
+                integration with its natural landscape.
+            </p>
+
+            <div class="highlight-box">
+                <p>
+                    <strong>UNESCO inscription:</strong> 1986<br>
+                    <strong>World Heritage criteria:</strong> (i), (iii), (iv)<br>
+                    <strong>Location:</strong> Karnataka, India
+                </p>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Heritage Conservation and Preservation</h2>
+
+            <p>
+                Hampi is an important part of India's cultural heritage.
+                Protecting its temples, sculptures, historic buildings
+                and natural surroundings is essential for future
+                generations.
+            </p>
+
+            <p>
+                Visitors should avoid damaging monuments, writing
+                on historical structures, throwing waste and
+                disturbing protected areas.
+            </p>
+
+            <p>
+                Conservation efforts and responsible tourism help
+                preserve the historical identity of Hampi.
+            </p>
+        </section>
+
+        <section class="section-block">
+            <h2 class="section-title">Important Information About Hampi</h2>
+
+            <div class="facts">
+
+                <div class="fact-card">
+                    <h3>Location</h3>
+                    <p>Vijayanagara region, Karnataka, India.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>River</h3>
+                    <p>Tungabhadra River.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Historic Empire</h3>
+                    <p>Vijayanagara Empire.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Established</h3>
+                    <p>Vijayanagara Empire established in 1336 CE.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>UNESCO Recognition</h3>
+                    <p>Group of Monuments at Hampi, inscribed in 1986.</p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Famous For</h3>
+                    <p>Temples, stone chariot, sculptures and royal architecture.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section-block source-links">
+            <h2 class="section-title">References and Further Reading</h2>
+
+            <p>
+                The historical information on this page is based
+                on information from official heritage organisations.
+            </p>
+
+            <p>
+                <a href="https://whc.unesco.org/en/list/241/"
+                   target="_blank" rel="noopener">
+                    UNESCO – Group of Monuments at Hampi
+                </a>
+            </p>
+
+            <p>
+                <a href="https://asi.nic.in/"
+                   target="_blank" rel="noopener">
+                    Archaeological Survey of India
+                </a>
+            </p>
+        </section>
+
+        <a href="index.html#explore" class="back-btn">
+            ← Back to Explore Heritage
+        </a>
+
+    </main>
+
+    <section class="quote-section">
+        <h2>Discover the Glory of Hampi</h2>
+        <p>
+            Every stone in Hampi tells a story of a glorious civilization.
+            Let us protect these priceless monuments and preserve
+            Karnataka's history for future generations.
+        </p>
+    </section>
+
+    <footer>
+        <h3>Digital Heritage Karnataka</h3>
+        <p>Discover. Preserve. Experience.</p>
+        <p>Preserving Karnataka's glorious history for future generations.</p>
+        <p>© 2026 Digital Heritage Karnataka. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // DIGITAL HERITAGE PASSPORT
+        (function recordStamp() {
+            const key = "heritageStamps";
+            const stamps = JSON.parse(localStorage.getItem(key) || "[]");
+
+            if (!stamps.includes("hampi")) {
+                stamps.push("hampi");
+                localStorage.setItem(key, JSON.stringify(stamps));
+            }
+
+            const badge = document.getElementById("passportBadge");
+
+            if (badge) {
+                badge.textContent = `Stamps Collected: ${stamps.length}`;
+            }
+        })();
+
+
+        // AUDIO GUIDE
+        const audioBtn = document.getElementById("audioGuideBtn");
+        const audioPanel = document.getElementById("audioGuidePanel");
+        const audioTextEl = document.getElementById("audioGuideText");
+
+        let isSpeaking = false;
+
+        const hampiAudioScript =
+            "Hampi, located on the banks of the Tungabhadra River in Karnataka, " +
+            "was the capital of the Vijayanagara Empire founded in 1336 CE. " +
+            "Recognised as a UNESCO World Heritage Site in 1986, it is famous for " +
+            "Virupaksha Temple, Vijaya Vittala Temple, Lotus Mahal, and Elephant Stables.";
+
+        function stopAudioGuide() {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            isSpeaking = false;
+
+            if (audioBtn) {
+                audioBtn.textContent = "🔊 AUDIO GUIDE";
+            }
+        }
+
+        if (audioBtn) {
+            audioBtn.addEventListener("click", function () {
+
+                if (audioPanel && audioTextEl) {
+                    audioPanel.style.display = "block";
+                    audioTextEl.textContent = hampiAudioScript;
+                }
+
+                if (!("speechSynthesis" in window)) {
+                    return;
+                }
+
+                if (isSpeaking) {
+                    stopAudioGuide();
+                    return;
+                }
+
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(hampiAudioScript);
+
+                const voices = window.speechSynthesis.getVoices();
+
+                const indianVoice = voices.find(v =>
+                    v.lang && v.lang.toLowerCase().includes("en-in")
+                );
+
+                const englishVoice = voices.find(v =>
+                    v.lang && v.lang.toLowerCase().startsWith("en")
+                );
+
+                if (indianVoice) {
+                    utterance.voice = indianVoice;
+                    utterance.lang = indianVoice.lang;
+                } else if (englishVoice) {
+                    utterance.voice = englishVoice;
+                    utterance.lang = englishVoice.lang;
+                } else {
+                    utterance.lang = "en-US";
+                }
+
+                utterance.onend = stopAudioGuide;
+                utterance.onerror = stopAudioGuide;
+
+                isSpeaking = true;
+
+                audioBtn.textContent = "⏹ STOP AUDIO";
+
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+
+
+        // VIRTUAL TOUR SCENES
+        const scenes = {
+
+            virupaksha: {
+                title: "Virupaksha Temple",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg",
+                hotspotText: "Gopura: Towering entrance gateway of Virupaksha Temple along the Tungabhadra basin."
+            },
+
+            chariot: {
+                title: "Stone Chariot",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg",
+                hotspotText: "Stone Chariot: Carved granite shrine inside the Vijaya Vittala Temple complex."
+            },
+
+            lotus: {
+                title: "Lotus Mahal",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg",
+                hotspotText: "Lotus Mahal: Arched pavilion in the royal enclosure combining regional and Indo-Islamic styles."
+            }
+
+        };
+
+
+        // GET HTML ELEMENTS
+        const panoramaEl = document.getElementById("panorama");
+        const fallbackEl = document.getElementById("fallbackTour");
+        const fallbackImg = document.getElementById("fallbackImg");
+        const hotspotPin = document.getElementById("hotspotPin");
+        const hotspotPopup = document.getElementById("hotspotPopup");
+        const captionEl = document.getElementById("tourSceneCaption");
+
+        let viewer = null;
+
+        let currentHotspotText = scenes.virupaksha.hotspotText;
+
+
+        // SHOW PHOTO AND HOTSPOT
+        function showFallbackTour(scene) {
+
+            if (panoramaEl) {
+                panoramaEl.style.display = "none";
+            }
+
+            if (fallbackEl) {
+                fallbackEl.style.display = "block";
+            }
+
+            if (fallbackImg) {
+                fallbackImg.src = scene.image;
+                fallbackImg.alt = scene.title;
+                fallbackImg.style.transform = "translate(-10%, -10%)";
+            }
+
+            currentHotspotText = scene.hotspotText;
+
+            if (hotspotPopup) {
+                hotspotPopup.style.display = "none";
+                hotspotPopup.textContent = scene.hotspotText;
+            }
+
+            if (hotspotPin) {
+                hotspotPin.style.display = "block";
+            }
+        }
+
+
+        // CHANGE SCENE
+        function loadScene(sceneKey) {
+
+            const scene = scenes[sceneKey];
+
+            if (!scene) {
+                return;
+            }
+
+            if (captionEl) {
+                captionEl.textContent =
+                    `Viewing: ${scene.title} — Click the hotspot marker to read details.`;
+            }
+
+            // Keep the photo viewer active so the hotspot button is visible.
+            if (viewer && typeof viewer.destroy === "function") {
+                try {
+                    viewer.destroy();
+                } catch (e) {}
+
+                viewer = null;
+            }
+
+            showFallbackTour(scene);
+
+            document.querySelectorAll(".scene-btn").forEach(function (btn) {
+
+                btn.classList.toggle(
+                    "active",
+                    btn.dataset.scene === sceneKey
+                );
+
+            });
+        }
+
+
+        // DRAG PHOTO TO LOOK AROUND
+        let isDragging = false;
+
+        let startX = 0;
+        let startY = 0;
+
+        let offsetX = -10;
+        let offsetY = -10;
+
+        if (fallbackEl && fallbackImg) {
+
+            fallbackEl.addEventListener("mousedown", function (e) {
+
+                if (e.target === hotspotPin) {
+                    return;
+                }
+
+                isDragging = true;
+
+                startX = e.clientX;
+                startY = e.clientY;
+
+            });
+
+            window.addEventListener("mousemove", function (e) {
+
+                if (!isDragging) {
+                    return;
+                }
+
+                const dx = (e.clientX - startX) * 0.05;
+                const dy = (e.clientY - startY) * 0.05;
+
+                startX = e.clientX;
+                startY = e.clientY;
+
+                offsetX = Math.max(-22, Math.min(0, offsetX + dx));
+                offsetY = Math.max(-22, Math.min(0, offsetY + dy));
+
+                fallbackImg.style.transform =
+                    `translate(${offsetX}%, ${offsetY}%)`;
+
+            });
+
+            window.addEventListener("mouseup", function () {
+                isDragging = false;
+            });
+
+            window.addEventListener("mouseleave", function () {
+                isDragging = false;
+            });
+        }
+
+
+        // HOTSPOT BUTTON CLICK
+        if (hotspotPin && hotspotPopup) {
+
+            hotspotPin.addEventListener("click", function (e) {
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                hotspotPopup.textContent = currentHotspotText;
+
+                if (hotspotPopup.style.display === "block") {
+                    hotspotPopup.style.display = "none";
+                } else {
+                    hotspotPopup.style.display = "block";
+                }
+
+            });
+        }
+
+
+        // SCENE BUTTONS
+        document.querySelectorAll(".scene-btn").forEach(function (btn) {
+
+            btn.addEventListener("click", function () {
+
+                loadScene(btn.dataset.scene);
+
+            });
+
+        });
+
+
+        // LOAD FIRST SCENE
+        loadScene("virupaksha");
+
+    </script>
+
+</body>
+</html>

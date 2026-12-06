@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Heritage Karnataka | Explore Karnataka's History</title>
+    <meta name="description" content="Explore the forts, temples, kingdoms and stories of Karnataka, district by district.">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="improvements.css">
 
     <style>
         .district-image-box {
@@ -66,12 +69,16 @@
             </div>
         </a>
 
-        <ul class="nav-links">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">MENU</button>
+
+        <ul class="nav-links" id="navLinks">
             <li><a href="#home">HOME</a></li>
             <li><a href="#explore">EXPLORE</a></li>
             <li><a href="#districts">DISTRICTS</a></li>
             <li><a href="dynasty.html">DYNASTY</a></li>
             <li><a href="stories.html">STORIES</a></li>
+            <li><a href="timeline.html">TIMELINE</a></li>
+            <li><a href="quiz.html">QUIZ</a></li>
             <li><a href="#documentation">DOCUMENTATION</a></li>
             <li><a href="#virtual">VIRTUAL TOURS</a></li>
         </ul>
@@ -95,9 +102,10 @@
                 forgotten stories and the cultural treasures of Karnataka.
             </p>
 
-            <a href="#districts" class="journey-btn">
-                EXPLORE KARNATAKA →
-            </a>
+            <div class="hero-buttons">
+                <a href="#districts" class="journey-btn">EXPLORE KARNATAKA →</a>
+                <a href="#virtual" class="journey-btn ghost">TAKE A VIRTUAL TOUR</a>
+            </div>
         </div>
 
         <div class="hero-bottom">
@@ -121,15 +129,15 @@
 
         <div class="stats-container">
             <div class="stat-box">
-                <h3>31</h3>
+                <h3 data-count="31">31</h3>
                 <p>Districts</p>
             </div>
             <div class="stat-box">
-                <h3>6</h3>
+                <h3 data-count="6">6</h3>
                 <p>Heritage Regions</p>
             </div>
             <div class="stat-box">
-                <h3>1000+</h3>
+                <h3 data-count="1000" data-suffix="+">1000+</h3>
                 <p>Years of History</p>
             </div>
             <div class="stat-box">
@@ -154,20 +162,21 @@
 
         <div class="district-search">
             <input
-                type="text"
+                type="search"
                 id="districtSearch"
-                placeholder="Search district or heritage place..."
+                placeholder="Search a district or a place, e.g. Gol Gumbaz"
+                aria-label="Search districts"
             >
         </div>
 
         <div class="region-filters">
-            <button class="region-btn active" data-region="all">ALL REGIONS</button>
-            <button class="region-btn" data-region="North Karnataka">NORTH KARNATAKA</button>
-            <button class="region-btn" data-region="South Karnataka">SOUTH KARNATAKA</button>
-            <button class="region-btn" data-region="Central Karnataka">CENTRAL KARNATAKA</button>
-            <button class="region-btn" data-region="Coastal Karnataka">COASTAL KARNATAKA</button>
-            <button class="region-btn" data-region="Malnad Karnataka">MALNAD</button>
-            <button class="region-btn" data-region="Kalyana Karnataka">KALYANA KARNATAKA</button>
+            <button type="button" class="region-btn active" data-region="all">ALL REGIONS</button>
+            <button type="button" class="region-btn" data-region="North Karnataka">NORTH KARNATAKA</button>
+            <button type="button" class="region-btn" data-region="South Karnataka">SOUTH KARNATAKA</button>
+            <button type="button" class="region-btn" data-region="Central Karnataka">CENTRAL KARNATAKA</button>
+            <button type="button" class="region-btn" data-region="Coastal Karnataka">COASTAL KARNATAKA</button>
+            <button type="button" class="region-btn" data-region="Malnad Karnataka">MALNAD</button>
+            <button type="button" class="region-btn" data-region="Kalyana Karnataka">KALYANA KARNATAKA</button>
         </div>
 
         <div class="district-grid" id="districtGrid"></div>
@@ -179,7 +188,7 @@
         </div>
 
         <p id="districtNoResults" class="no-results">
-            No matching district found.
+            No district matches your search. Try a shorter name or choose All regions.
         </p>
     </section>
 
@@ -200,10 +209,12 @@
             <div class="place-card">
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg"
-                    alt="Hampi Virupaksha Temple"
+                    alt="Virupaksha Temple gopuram at Hampi"
+                    loading="lazy"
+                    onerror="handleImageError(this)"
                 >
                 <div class="card-content">
-                    <span class="place-number">01 / VIJAYANAGARA</span>
+                    <span class="place-number">VIJAYANAGARA</span>
                     <h3>Hampi</h3>
                     <p>
                         Discover the magnificent ruins of the
@@ -217,10 +228,12 @@
             <div class="place-card">
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Badami_caves_temple.jpg"
-                    alt="Badami Cave Temples"
+                    alt="Badami cave temples carved into sandstone cliffs"
+                    loading="lazy"
+                    onerror="handleImageError(this)"
                 >
                 <div class="card-content">
-                    <span class="place-number">02 / BAGALKOT</span>
+                    <span class="place-number">BAGALKOT</span>
                     <h3>Badami</h3>
                     <p>
                         Explore extraordinary rock-cut cave temples,
@@ -234,9 +247,11 @@
                 <img
                     src="https://commons.wikimedia.org/wiki/Special:FilePath/Mysore_Palace.jpg"
                     alt="Mysore Palace"
+                    loading="lazy"
+                    onerror="handleImageError(this)"
                 >
                 <div class="card-content">
-                    <span class="place-number">03 / MYSURU</span>
+                    <span class="place-number">MYSURU</span>
                     <h3>Mysore Palace</h3>
                     <p>
                         Experience royal heritage, magnificent halls
@@ -258,26 +273,26 @@
 
         <div class="highlight-grid">
             <div class="highlight-card">
-                <div>🏰</div>
+                <i data-lucide="castle"></i>
                 <h3>Ancient Forts</h3>
                 <p>Discover historic forts and the stories of powerful kingdoms.</p>
             </div>
 
             <div class="highlight-card">
-                <div>🛕</div>
+                <i data-lucide="landmark"></i>
                 <h3>Temple Architecture</h3>
                 <p>Explore beautiful temples, sculptures and traditional architectural styles.</p>
             </div>
 
             <div class="highlight-card">
-                <div>👑</div>
+                <i data-lucide="crown"></i>
                 <h3>Royal Kingdoms</h3>
                 <p>Learn about the dynasties and rulers who shaped Karnataka's history.</p>
             </div>
 
             <div class="highlight-card">
-                <div>🎭</div>
-                <h3>Culture & Traditions</h3>
+                <i data-lucide="drama"></i>
+                <h3>Culture &amp; Traditions</h3>
                 <p>Discover Karnataka's traditional art, festivals, music and cultural heritage.</p>
             </div>
         </div>
@@ -297,38 +312,45 @@
         <div class="documentation-cards">
 
             <div class="doc-card">
-                <div class="doc-icon">📜</div>
+                <div class="doc-icon"><i data-lucide="scroll-text"></i></div>
                 <h3>Historical Stories</h3>
                 <p>Discover interesting stories about ancient kingdoms, rulers and historical places.</p>
                 <a href="stories.html">EXPLORE STORIES →</a>
             </div>
 
             <div class="doc-card">
-                <div class="doc-icon">🏛️</div>
+                <div class="doc-icon"><i data-lucide="landmark"></i></div>
                 <h3>Architecture Details</h3>
                 <p>Explore traditional architecture, monuments, sculptures and ancient structures.</p>
                 <a href="architecture.html">EXPLORE ARCHITECTURE →</a>
             </div>
 
             <div class="doc-card">
-                <div class="doc-icon">👑</div>
+                <div class="doc-icon"><i data-lucide="crown"></i></div>
                 <h3>Famous Personalities</h3>
                 <p>Learn about famous kings, queens, leaders and personalities of Karnataka.</p>
                 <a href="personalities.html">EXPLORE PERSONALITIES →</a>
             </div>
 
             <div class="doc-card">
-                <div class="doc-icon">⌛</div>
+                <div class="doc-icon"><i data-lucide="hourglass"></i></div>
                 <h3>Historical Timeline</h3>
                 <p>Understand important historical events and dynasties through a timeline.</p>
                 <a href="timeline.html">EXPLORE TIMELINE →</a>
             </div>
 
             <div class="doc-card">
-                <div class="doc-icon">🎯</div>
-                <h3>Heritage Learning & Quiz</h3>
+                <div class="doc-icon"><i data-lucide="target"></i></div>
+                <h3>Heritage Learning &amp; Quiz</h3>
                 <p>Test your knowledge about Karnataka's history through interesting questions.</p>
                 <a href="quiz.html">START QUIZ →</a>
+            </div>
+
+            <div class="doc-card">
+                <div class="doc-icon"><i data-lucide="view"></i></div>
+                <h3>Virtual Tours</h3>
+                <p>Look around Hampi, Badami and Mysuru as if you were standing there.</p>
+                <a href="#virtual">START A TOUR →</a>
             </div>
 
         </div>
@@ -383,8 +405,20 @@
         <h2>DIGITAL HERITAGE KARNATAKA</h2>
         <p>Discover. Preserve. Experience.</p>
         <p>Exploring the history of Karnataka, one district at a time.</p>
+
+        <div class="footer-links">
+            <a href="stories.html">Stories</a>
+            <a href="timeline.html">Timeline</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+
+        <p class="footer-team">5th Semester Mini Project | Team: Member 1, Member 2, Member 3, Member 4</p>
         <p>© 2026 Digital Heritage Karnataka. All Rights Reserved.</p>
     </footer>
+
+    <!-- ICONS -->
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
     <!-- JAVASCRIPT -->
     <script>
@@ -452,7 +486,7 @@
             "Udupi": "https://commons.wikimedia.org/wiki/Special:FilePath/Udupi_Krishna_Temple.jpg",
             "Uttara Kannada": "https://commons.wikimedia.org/wiki/Special:FilePath/Mirjan_Fort,_Uttara_Kannada,_Karnataka.JPG",
             "Vijayapura": "https://commons.wikimedia.org/wiki/Special:FilePath/WV_banner_Bijapur_district_Gol_Gumbaz.jpg",
-            "Vijayanagara": "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg",
+            "Vijayanagara": "https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg",
             "Yadgir": "https://commons.wikimedia.org/wiki/Special:FilePath/Yadgir_Fort.png"
         };
 
@@ -577,6 +611,53 @@
         });
 
         displayDistricts();
+
+        // Mobile menu
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        navToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("open");
+            navToggle.setAttribute("aria-expanded", isOpen);
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+                navToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Stats count-up (runs once when visible)
+        const counters = document.querySelectorAll("[data-count]");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!reduceMotion && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+
+                    const el = entry.target;
+                    const end = Number(el.dataset.count);
+                    const suffix = el.dataset.suffix || "";
+                    const start = performance.now();
+
+                    function step(now) {
+                        const progress = Math.min((now - start) / 1200, 1);
+                        el.textContent = Math.round(end * progress) + suffix;
+                        if (progress < 1) requestAnimationFrame(step);
+                    }
+
+                    requestAnimationFrame(step);
+                    observer.unobserve(el);
+                });
+            }, { threshold: 0.6 });
+
+            counters.forEach(function (c) { observer.observe(c); });
+        }
+
+        // Icons
+        if (window.lucide) lucide.createIcons();
     </script>
 
 </body>

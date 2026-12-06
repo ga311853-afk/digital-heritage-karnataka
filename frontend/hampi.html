@@ -589,9 +589,14 @@
 
                 <div class="tour-stage">
                     <div id="panorama"></div>
+
                     <div class="fallback-tour" id="fallbackTour">
                         <img id="fallbackImg" src="" alt="Hampi view">
-                        <button type="button" class="hotspot-pin" id="hotspotPin">📍 Hotspot Note</button>
+
+                        <button type="button" class="hotspot-pin" id="hotspotPin">
+                            📍 Hotspot Note
+                        </button>
+
                         <div class="hotspot-popup" id="hotspotPopup"></div>
                     </div>
                 </div>
@@ -1032,22 +1037,29 @@
     </footer>
 
     <script>
+        // DIGITAL HERITAGE PASSPORT
         (function recordStamp() {
             const key = "heritageStamps";
             const stamps = JSON.parse(localStorage.getItem(key) || "[]");
+
             if (!stamps.includes("hampi")) {
                 stamps.push("hampi");
                 localStorage.setItem(key, JSON.stringify(stamps));
             }
+
             const badge = document.getElementById("passportBadge");
+
             if (badge) {
                 badge.textContent = `Stamps Collected: ${stamps.length}`;
             }
         })();
 
+
+        // AUDIO GUIDE
         const audioBtn = document.getElementById("audioGuideBtn");
         const audioPanel = document.getElementById("audioGuidePanel");
         const audioTextEl = document.getElementById("audioGuideText");
+
         let isSpeaking = false;
 
         const hampiAudioScript =
@@ -1060,12 +1072,17 @@
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
+
             isSpeaking = false;
-            if (audioBtn) audioBtn.textContent = "🔊 AUDIO GUIDE";
+
+            if (audioBtn) {
+                audioBtn.textContent = "🔊 AUDIO GUIDE";
+            }
         }
 
         if (audioBtn) {
             audioBtn.addEventListener("click", function () {
+
                 if (audioPanel && audioTextEl) {
                     audioPanel.style.display = "block";
                     audioTextEl.textContent = hampiAudioScript;
@@ -1081,48 +1098,66 @@
                 }
 
                 window.speechSynthesis.cancel();
+
                 const utterance = new SpeechSynthesisUtterance(hampiAudioScript);
+
                 const voices = window.speechSynthesis.getVoices();
-                const indianVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("en-in"));
-                const englishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+                const indianVoice = voices.find(v =>
+                    v.lang && v.lang.toLowerCase().includes("en-in")
+                );
+
+                const englishVoice = voices.find(v =>
+                    v.lang && v.lang.toLowerCase().startsWith("en")
+                );
 
                 if (indianVoice) {
-                    utter.voice = indianVoice;
-                    utter.lang = indianVoice.lang;
+                    utterance.voice = indianVoice;
+                    utterance.lang = indianVoice.lang;
                 } else if (englishVoice) {
-                    utter.voice = englishVoice;
-                    utter.lang = englishVoice.lang;
+                    utterance.voice = englishVoice;
+                    utterance.lang = englishVoice.lang;
                 } else {
-                    utter.lang = "en-US";
+                    utterance.lang = "en-US";
                 }
 
-                utter.onend = stopAudioGuide;
-                utter.onerror = stopAudioGuide;
+                utterance.onend = stopAudioGuide;
+                utterance.onerror = stopAudioGuide;
 
                 isSpeaking = true;
+
                 audioBtn.textContent = "⏹ STOP AUDIO";
-                window.speechSynthesis.speak(utter);
+
+                window.speechSynthesis.speak(utterance);
             });
         }
 
+
+        // VIRTUAL TOUR SCENES
         const scenes = {
+
             virupaksha: {
                 title: "Virupaksha Temple",
                 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Virupaksha_Temple_Hampi.jpg",
                 hotspotText: "Gopura: Towering entrance gateway of Virupaksha Temple along the Tungabhadra basin."
             },
+
             chariot: {
                 title: "Stone Chariot",
                 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Chariot_-_Hampi.jpg",
                 hotspotText: "Stone Chariot: Carved granite shrine inside the Vijaya Vittala Temple complex."
             },
+
             lotus: {
                 title: "Lotus Mahal",
                 image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Lotus_Mahal,_Hampi.jpg",
                 hotspotText: "Lotus Mahal: Arched pavilion in the royal enclosure combining regional and Indo-Islamic styles."
             }
+
         };
 
+
+        // GET HTML ELEMENTS
         const panoramaEl = document.getElementById("panorama");
         const fallbackEl = document.getElementById("fallbackTour");
         const fallbackImg = document.getElementById("fallbackImg");
@@ -1131,107 +1166,165 @@
         const captionEl = document.getElementById("tourSceneCaption");
 
         let viewer = null;
+
         let currentHotspotText = scenes.virupaksha.hotspotText;
 
+
+        // SHOW PHOTO AND HOTSPOT
         function showFallbackTour(scene) {
-            if (panoramaEl) panoramaEl.style.display = "none";
-            if (fallbackEl) fallbackEl.style.display = "block";
-            if (fallbackImg) fallbackImg.src = scene.image;
+
+            if (panoramaEl) {
+                panoramaEl.style.display = "none";
+            }
+
+            if (fallbackEl) {
+                fallbackEl.style.display = "block";
+            }
+
+            if (fallbackImg) {
+                fallbackImg.src = scene.image;
+                fallbackImg.alt = scene.title;
+                fallbackImg.style.transform = "translate(-10%, -10%)";
+            }
+
+            currentHotspotText = scene.hotspotText;
+
             if (hotspotPopup) {
                 hotspotPopup.style.display = "none";
                 hotspotPopup.textContent = scene.hotspotText;
             }
-            currentHotspotText = scene.hotspotText;
+
+            if (hotspotPin) {
+                hotspotPin.style.display = "block";
+            }
         }
 
+
+        // CHANGE SCENE
         function loadScene(sceneKey) {
+
             const scene = scenes[sceneKey];
-            if (!scene) return;
 
-            if (captionEl) {
-                captionEl.textContent = `Viewing: ${scene.title} — Drag to pan and click markers for details.`;
-            }
-
-            if (typeof pannellum === "undefined" || !panoramaEl) {
-                showFallbackTour(scene);
+            if (!scene) {
                 return;
             }
 
-            panoramaEl.style.display = "block";
-            if (fallbackEl) fallbackEl.style.display = "none";
+            if (captionEl) {
+                captionEl.textContent =
+                    `Viewing: ${scene.title} — Click the hotspot marker to read details.`;
+            }
 
+            // Keep the photo viewer active so the hotspot button is visible.
             if (viewer && typeof viewer.destroy === "function") {
-                try { viewer.destroy(); } catch (e) {}
+                try {
+                    viewer.destroy();
+                } catch (e) {}
+
+                viewer = null;
             }
 
-            try {
-                viewer = pannellum.viewer("panorama", {
-                    type: "equirectangular",
-                    panorama: scene.image,
-                    autoLoad: true,
-                    hotSpots: [
-                        { pitch: 2, yaw: 0, type: "info", text: scene.hotspotText }
-                    ]
-                });
+            showFallbackTour(scene);
 
-                viewer.on("error", function () {
-                    showFallbackTour(scene);
-                });
-            } catch (err) {
-                showFallbackTour(scene);
-            }
+            document.querySelectorAll(".scene-btn").forEach(function (btn) {
+
+                btn.classList.toggle(
+                    "active",
+                    btn.dataset.scene === sceneKey
+                );
+
+            });
         }
 
-        // Drag-to-pan on fallback viewer
+
+        // DRAG PHOTO TO LOOK AROUND
         let isDragging = false;
+
         let startX = 0;
         let startY = 0;
+
         let offsetX = -10;
         let offsetY = -10;
 
         if (fallbackEl && fallbackImg) {
+
             fallbackEl.addEventListener("mousedown", function (e) {
+
+                if (e.target === hotspotPin) {
+                    return;
+                }
+
                 isDragging = true;
+
                 startX = e.clientX;
                 startY = e.clientY;
+
             });
 
             window.addEventListener("mousemove", function (e) {
-                if (!isDragging) return;
+
+                if (!isDragging) {
+                    return;
+                }
+
                 const dx = (e.clientX - startX) * 0.05;
                 const dy = (e.clientY - startY) * 0.05;
+
                 startX = e.clientX;
                 startY = e.clientY;
+
                 offsetX = Math.max(-22, Math.min(0, offsetX + dx));
                 offsetY = Math.max(-22, Math.min(0, offsetY + dy));
-                fallbackImg.style.transform = `translate(${offsetX}%, ${offsetY}%)`;
+
+                fallbackImg.style.transform =
+                    `translate(${offsetX}%, ${offsetY}%)`;
+
             });
 
             window.addEventListener("mouseup", function () {
                 isDragging = false;
             });
+
+            window.addEventListener("mouseleave", function () {
+                isDragging = false;
+            });
         }
 
+
+        // HOTSPOT BUTTON CLICK
         if (hotspotPin && hotspotPopup) {
+
             hotspotPin.addEventListener("click", function (e) {
+
+                e.preventDefault();
                 e.stopPropagation();
+
                 hotspotPopup.textContent = currentHotspotText;
-                hotspotPopup.style.display =
-                    hotspotPopup.style.display === "block" ? "none" : "block";
+
+                if (hotspotPopup.style.display === "block") {
+                    hotspotPopup.style.display = "none";
+                } else {
+                    hotspotPopup.style.display = "block";
+                }
+
             });
         }
 
+
+        // SCENE BUTTONS
         document.querySelectorAll(".scene-btn").forEach(function (btn) {
+
             btn.addEventListener("click", function () {
-                document.querySelectorAll(".scene-btn").forEach(function (b) {
-                    b.classList.remove("active");
-                });
-                btn.classList.add("active");
+
                 loadScene(btn.dataset.scene);
+
             });
+
         });
 
+
+        // LOAD FIRST SCENE
         loadScene("virupaksha");
+
     </script>
 
 </body>
